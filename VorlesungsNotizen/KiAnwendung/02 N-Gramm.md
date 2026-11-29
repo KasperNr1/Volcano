@@ -89,7 +89,7 @@ Wandelt diese langen Folgen an Wahrscheinlichkeiten in Zustände um, die nur jew
 
 Es entsteht für beliebig komplexe Pfade durch die gegebenen Zustände jeweils ein Produkt aus den Übergangswahrscheinlichkeiten, das leicht berechnet werden kann.
 
-![](MarkovChain.png)
+![](VorlesungsNotizen/KiAnwendung/attachments/MarkovChain.png)
 
 Während die Berechnung der Einzelwahrscheinlichkeiten der jeweiligen Fortsetzung korrekt ist, ist die Bestimmung dieser Wahrscheinlichkeiten aufgrund der Vielzahl möglicher Kombinatinoen extrem mühsam.
 Wenn diese Wahrscheinlichkeiten aus einem Text erlernt werden sollen, müsste ein enorm riesiges Volumen an Trainingsdaten verwendet werden, um auch die seltenen Kombinationen sinnvoll abzubilden.
