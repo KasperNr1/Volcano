@@ -46,7 +46,7 @@ $$
 > [!NOTE] Weglassen der Beschriftung
 > Wenn der Parameter für die Anzahl der Warteplätze nicht explizit angegeben wird, so ist von einem System mit unbegrenzter Anzahl an Warteplätzen auszugehen.
 
-Anstelle der $\text{GI}$ Verteilung ist auch $\text{D}$ für Deterministisch, $\text{M}$ für Markov (Also [exponentiell verteilt](1%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Exponentialverteilung). Ein M-Ankunftsprozess ist dementsprechend ein [Poisson](Spezielle%20Verteilungen.md#Poissonverteilung)-Prozess), $\text{E}_k$ für Erlang-k und $\text{H}_k$ für Hyperexponentiell k-ter Ordnung verteilt.
+Anstelle der $\text{GI}$ Verteilung ist auch $\text{D}$ für Deterministisch, $\text{M}$ für Markov (Also [exponentiell verteilt](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Exponentialverteilung). Ein M-Ankunftsprozess ist dementsprechend ein [Poisson](Spezielle%20Verteilungen.md#Poissonverteilung)-Prozess), $\text{E}_k$ für Erlang-k und $\text{H}_k$ für Hyperexponentiell k-ter Ordnung verteilt.
 
 # Ereignistreue Simulationen
 Beispielhaft wird ein einstufiges GI/GI/1-S Wartesystem gezeigt.
@@ -80,7 +80,7 @@ Es gibt allerdings auch Ereignisse, die nicht zu Zustandsänderungen führen.
   Sind Variablen zur Speicherung von statistischen Informationen über das System
 	- Diskrete Zähler, z.B. Paketgrößen
 	- Time-weighted Counters, z.B. Warteschlangenlängen
-	- [Momente](1%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Zentrale%20Momente), Konfidenzintervalle, Output-Generierung
+	- [Momente](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Zentrale%20Momente), Konfidenzintervalle, Output-Generierung
 - Hauptprogramm
   Definition und Initialisierung des Systemzustands
   Kontrolle und Abarbeitung der Event-Chain, Bestimmung der nächsten Ereignisse und Verwaltung der Simulationsuhr.

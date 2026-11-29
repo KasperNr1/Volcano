@@ -1,16 +1,16 @@
 Rechenregeln Skript 1.3.6
 
 # Vorlesung 2
-Definition [Discrete Event Simulation (DES)](2%20Simulationsmodelle.md#Discrete%20Event%20Simulation%20(DES))
+Definition [Discrete Event Simulation (DES)](02%20Simulationsmodelle.md#Discrete%20Event%20Simulation%20(DES))
 
-[Kendall Notation](2%20Simulationsmodelle.md#Kendall%20Notation) für einfache Warteschlangenmodelle anwenden können.
+[Kendall Notation](02%20Simulationsmodelle.md#Kendall%20Notation) für einfache Warteschlangenmodelle anwenden können.
 
-[Bestandteile](2%20Simulationsmodelle.md#Bestandteile) eines Simulationsmodells beschreiben und erklären können.
+[Bestandteile](02%20Simulationsmodelle.md#Bestandteile) eines Simulationsmodells beschreiben und erklären können.
 Insbesondere die Simulationszeit / Echtzeit (Darstellung von Zeit als Int um gleichbleibende Abstände zu sichern)
 
-Diagramm aus [Hauptmodellierungsansätze](2%20Simulationsmodelle.md#Hauptmodellierungsansätze) lesen und für einfache Systeme erstellen können.
+Diagramm aus [Hauptmodellierungsansätze](02%20Simulationsmodelle.md#Hauptmodellierungsansätze) lesen und für einfache Systeme erstellen können.
 
-[Klassifikation von Simulationsmodellen](2%20Simulationsmodelle.md#Klassifikation%20von%20Simulationsmodellen)
+[Klassifikation von Simulationsmodellen](02%20Simulationsmodelle.md#Klassifikation%20von%20Simulationsmodellen)
 
 # Vorlesung 3?
 Accept-Reject Methode Herleiten, erklären und verwenden
@@ -31,13 +31,13 @@ Was ist eine $\text{H}_2$
 - Hyperexponentiale Verteilung 2ter Ordnung
 
 # Vorlesung 4
-Gesamtes Kapitel 3 ([3 Verteilungsfunktionen](3%20Verteilungsfunktionen.md) und [4 Diskrete Verteilungen](4%20Diskrete%20Verteilungen.md)) sehr relevant für Klausur, besonders die Wahl von Verteilungsfunktionen um verschiedene Systeme zu modellieren und die Übertragbarkeit von diskreten auf stetige Verteilungen.
+Gesamtes Kapitel 3 ([03 Verteilungsfunktionen](03%20Verteilungsfunktionen.md) und [04 Diskrete Verteilungen](04%20Diskrete%20Verteilungen.md)) sehr relevant für Klausur, besonders die Wahl von Verteilungsfunktionen um verschiedene Systeme zu modellieren und die Übertragbarkeit von diskreten auf stetige Verteilungen.
 
-Vergleichsdiagramm [Vergleich](3%20Verteilungsfunktionen.md#Vergleich) beschriften können und die Verwandtschaft zwischen den Verteilungen kennen.
+Vergleichsdiagramm [Vergleich](03%20Verteilungsfunktionen.md#Vergleich) beschriften können und die Verwandtschaft zwischen den Verteilungen kennen.
 
 Wissen, dass Normalverteilung per Accept-Reject erzeugt wird. Algorithmus muss nicht exakt auswendig gewusst sein.
 
-Erzeugungsalgorithmus [Beliebige Diskrete Verteilung](4%20Diskrete%20Verteilungen.md#Beliebige%20Diskrete%20Verteilung)
+Erzeugungsalgorithmus [Beliebige Diskrete Verteilung](04%20Diskrete%20Verteilungen.md#Beliebige%20Diskrete%20Verteilung)
 
 Summe einer unendlichen Reihe mit unendlich vielen Termen
 
@@ -55,8 +55,8 @@ Begriffe
 # Vorlesung 5
 Konfidenzintervalle, Herleitung und Bedeutung
 
-Gleichung zur empirischen Berechnung der [Autokovarianz](5%20Fehler%20und%20Konfidenzintervalle.md#Autokovarianz) wiedergeben.
-Ebenfalls Gleichungen zu [Korrelation](5%20Fehler%20und%20Konfidenzintervalle.md#Korrelation) und [Kovarianz](5%20Fehler%20und%20Konfidenzintervalle.md#Kovarianz) angeben können (Jeweils Zufallsvariable und Empirisch zu Zeitreihen).
+Gleichung zur empirischen Berechnung der [Autokovarianz](05%20Fehler%20und%20Konfidenzintervalle.md#Autokovarianz) wiedergeben.
+Ebenfalls Gleichungen zu [Korrelation](05%20Fehler%20und%20Konfidenzintervalle.md#Korrelation) und [Kovarianz](05%20Fehler%20und%20Konfidenzintervalle.md#Kovarianz) angeben können (Jeweils Zufallsvariable und Empirisch zu Zeitreihen).
 
 # Vorlesung 6
 Batch Mean Verfahren

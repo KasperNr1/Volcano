@@ -6,7 +6,7 @@ date: 2026-11-01
 tags:
   - lecture
 ---
-# Anhang zu [3 Verteilungsfunktionen](3%20Verteilungsfunktionen.md)
+# Anhang zu [03 Verteilungsfunktionen](03%20Verteilungsfunktionen.md)
 ## Normalverteilung
 Siehe Artikel zu [Normalverteilung](Normalverteilung.md)
 
@@ -14,7 +14,7 @@ Siehe Artikel zu [Normalverteilung](Normalverteilung.md)
 - Range $(-\infty, \infty)$ 
 - $E[X] =\mu$
 - $VAR[X] = \sigma^2$
-- Erzeugung durch [Accept Reject Methode](3%20Verteilungsfunktionen.md#Accept%20Reject%20Methode)
+- Erzeugung durch [Accept Reject Methode](03%20Verteilungsfunktionen.md#Accept%20Reject%20Methode)
   1. Bestimmung von $U_1, U_2$, wobei die beiden Variablen [stochastisch unabhängig](Bedingte%20Wahrscheinlichtkeit.md#Stochastische%20Unabhängigkeit) sein müssen.
   2. $V_i = 2U_i -1$ 
   3. $W = V_1^2 + V_2^2$
@@ -65,7 +65,7 @@ Klassisches Beispiel ist der Münzwurf.
 - $VAR[X] =p \cdot (1-p)$ 
 - $c_\text{var} = \sqrt{\frac{1-p}{p}}$ 
 - Mode $0$ bzw. $1$ 
-- Erzeugung durch [Inversion](3%20Verteilungsfunktionen.md#Inversion)
+- Erzeugung durch [Inversion](03%20Verteilungsfunktionen.md#Inversion)
 
 ## Binomialverteilung
 Beschreibt die Erfolge eines mehrfach wiederholten [Bernoulli Versuchs](#Bernoulli%20Verteilung)
@@ -155,7 +155,7 @@ $\text{NegBin}(s,p) \sim \sum_{0 \leq i <s} \text{Geom}(p)$
 Für sehr große $p$ und $s$ nähert sich die Verteilung der [Poissonverteilung](Spezielle%20Verteilungen.md#Poissonverteilung) 
 
 ## Poisson-Verteilung
-Sie beschreibt die Anzahl der Ankünfte in einem Intervall wobei die Zwischenankunftszeiten [exponentiell verteilt](3%20Verteilungsfunktionen.md#Exponentialverteilung) sind.
+Sie beschreibt die Anzahl der Ankünfte in einem Intervall wobei die Zwischenankunftszeiten [exponentiell verteilt](03%20Verteilungsfunktionen.md#Exponentialverteilung) sind.
 Der Parameter $y$ ist gleichzeitig der Erwartungswert der Verteilung.
 - $p(k) = \dfrac{y^k}{k!} \cdot e^{-y}$ 
 - $P(X \leq x) = e^{-y} \cdot \sum_{0 \leq k \leq x} \dfrac{y^k}{k!}$
@@ -172,8 +172,8 @@ Der Parameter $y$ ist gleichzeitig der Erwartungswert der Verteilung.
 # Verwandtschaft Kontinuierlicher und Diskreter Verteilungen
 ![](ContiousArrival.png)
 
-Die Zeit zwischen benachbarten Ankünften ist [exponentiell Verteilt](3%20Verteilungsfunktionen.md#Exponentialverteilung) mit Rate $\lambda$ und somit einer durchschnittlichen Zwischenankunftszeit von $\frac{1}{\lambda}$.
-Die Zeit bis sich $k$ Ankünfte ereignen ist [Erlang-k-Verteilt](3%20Verteilungsfunktionen.md#Erlang%20Verteilung) 
+Die Zeit zwischen benachbarten Ankünften ist [exponentiell Verteilt](03%20Verteilungsfunktionen.md#Exponentialverteilung) mit Rate $\lambda$ und somit einer durchschnittlichen Zwischenankunftszeit von $\frac{1}{\lambda}$.
+Die Zeit bis sich $k$ Ankünfte ereignen ist [Erlang-k-Verteilt](03%20Verteilungsfunktionen.md#Erlang%20Verteilung) 
 
 Die Anzahl der Ankünfte in einem Intervall mit fester Länge $\tau$ ist [Poisson-Verteilt](#Poisson-Verteilung) mit Parameter $y= \tau \cdot \lambda$ 
 

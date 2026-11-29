@@ -90,7 +90,7 @@ Die Kenngrößen sind somit die mit $p$ gewichteten Mittelwerte der Kenngrößen
 - Verteilungsfunktion $F(x) = 1 - \sum_{0 \leq i < k} p_i \cdot e^{\lambda_i  \cdot x}$ 
 - Range $[0, \infty)$
 - $E[X] = \sum_{0 \leq i < k} \frac{p_i}{\lambda_i}$ 
-- [Variationskoeffizient](1%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Variationskoeffizient) sehr komplex, nachschlagen.
+- [Variationskoeffizient](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Variationskoeffizient) sehr komplex, nachschlagen.
 - Erzeugung durch Komposition
 	1. Erzeuge Zufallszahlen $U_1, U_2$ 
 	2. Bestimmen der zu verwendenden Exponentialverteilung
