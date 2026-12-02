@@ -73,7 +73,7 @@ To describe the distance between two vectors.
 ## P-Norm
 Is a more general case of the [Euclidian Norm](#Euclidian%20Norm) where power and root $p$ are used, instead of fixing its value to $2$.
 $$
-\left|\left|x\right|\right| = \left(\sum_{i=1}^d x_i^p\right)^{\frac{1}{p}} \qquad \text{for} \; 0<p<\infty
+\left|\left|x\right|\right|_p := \left(\sum_{i=1}^d x_i^p\right)^{\frac{1}{p}} \qquad \text{for} \; 0<p<\infty
 $$
 
 
