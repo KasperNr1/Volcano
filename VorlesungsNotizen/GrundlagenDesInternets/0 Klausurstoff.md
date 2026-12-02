@@ -95,3 +95,11 @@ Zustandsautomat-Darstellung lesen können
 
 Historie aus gesendeten Nachrichten / Acks / Timeouts und vervollständigen unter der Annahme verschiedener Algorithmen (GoBackN / Selective Repeat...)
 
+
+`BDP` Bandwith Delay Product
+
+`DCCP` und `SCTP` kennen und ihre Unterschiede
+
+`mpTCP` Multipath TCP Konzeptionell kennen
+
+`LEDBAT` Konzept Kennen
