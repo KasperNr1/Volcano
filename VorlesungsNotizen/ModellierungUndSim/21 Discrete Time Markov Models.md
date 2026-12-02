@@ -82,6 +82,15 @@ Somit ist die Durchschnittliche Wahrscheinlichkeit den Zustand $1$ zu beobachten
 > 
 
 
+# Semi Markov Processes
+Verwendet eine diskrete Menge an Zuständen, jedoch ist in dieser Variante die Zeit zwischen Zustandsänderungen nicht mehr konstant.
+Es kann somit nicht für jeden Zeitschritt $x_i$ ausgesagt werden, dass sich das System seit dem letzten Zeitschritt verändert hat.
+
+Die Zeit zwischen Veränderungen kann dabei einer beliebigen, auch [steigen Verteilungen](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Verteilungen) folgen.
+
+Die Eigenschaft der `Gedächtnislosigkeit` ist nicht mehr gegeben, da ein Zustandswechsel zu manchen Zeiten unwahrscheinlicher sein kann als zu anderen.
+
+Auch die [Sojourn Zeit](#Sojourn%20Zeit) ist nicht mehr zwingend geometrisch verteilt.
 
 
 
