@@ -144,11 +144,87 @@ $$
 The Intuition is to `split the area along Y` instead of $x$.
 ![](LebesgueIntegralIntuition.png)
 
+### Lebesgue for Simple Functions
+Formally we define a function $\Phi : \mathbb{R}^d \to \mathbb{R}$. It is called a `simple function` if there exist (measurable) [Sets](Intervalle%20und%20Mengen.md#Mengen) $S_i \subset \mathbb{R}^d, \quad a_i \in \mathbb{R}$ such that
+$$
+\Phi = \sum_{i=1}^{n} a_i \cdot \mathbb{1}_{\left\{S_i\right\}} \qquad \text{Where} \; S_i = \Phi^{-1}(a_i)
+$$
+
+> [!Tip] Explanation of $\Phi$-Function
+> - Preimage $S_i = \Phi^{-1}(a_i)$
+>   Is the measurable subset of inputs where $\Phi$ outputs the exact value of $a_i$ 
+> - Indicator Function $\mathbb{1}_{\left\{S_i\right\}}$
+>   Acts as a switch to detect if an input exists $(1)$ within $S_i$ and becomes $0$ otherwise.
+> - Lebesgue Measure $\lambda$
+>   Measures the $d$-dimensional “Volume” of the Set $S_i$
+
+For such a simple function we define the `Lebesgue Integral` as
+$$
+\int \Phi d \lambda := \sum_{i=1}^{n} a_i \cdot \lambda(S_i)
+$$
+Where $\lambda$ denotes the `Lebesgue Measure`
+
+![](LebesgueIntegralForSimpleFunctions.png)
+
+All Segments with the same function value get combined into one Term with this sum.
+### Lebesgue for general Functions
+For a measurable `non-negative-function` $f^+: \mathbb{R}^d \to [0, \infty)$ we define its Lebesgue integral as
+$$
+\int f^+ d \lambda := \sup \left\{\int \Phi d \lambda \; \middle| \; \Phi \leq f^+ ,\Phi, \text{simple} \right\} \quad (\text{might be} \; \infty)
+$$
+This utilizes $\Phi$ to approximate $f$ with [Simple Functions](#Lebesgue%20for%20Simple%20Functions).
+
+For a general function $f: \mathbb{R}^d \to \mathbb{R}$ we split the function into positive and negative parts:
+$$
+f = f^+ - f^-
+$$
+where $f^+ = \left\{ \begin{array}{ll}f(x) & \text{if} \; f(x) \geq 0 \\ 0 & \text{else}\end{array}\right.$ 
+
+If both, $f^+$ and $f^-$ satisfy
+$$
+\int f^+ d \lambda < \infty, \quad \int f^- d \lambda < \infty
+$$
+We call $f$ `integrable` and define
+$$
+\int f d \lambda := \int f^+ d \lambda - \int f^- d \lambda 
+$$
+
+The Lebesgue Integral is much more powerful than the Riemann integral.
+Because the Lebesgue Measure of the set of rational numbers is $0$, we can derive [what was impossible before](#Shortcomings%20of%20the%20Riemann%20Integral):
+$$
+\int \mathbb{1_\mathbb{Q}}d \lambda = 1 \cdot \lambda(\mathbb{Q}) = 0
+$$
+
+# Special Convergence
+## Monotone Convergence
+Consider a sequence of functions $f_k : \mathbb{R}^n \to [0, \infty)$ that is pointwise non-decreasing. Meaning that:
+$$
+\forall_{x \in \mathbb{R}^d}: f_{k+1} \geq f_k(x)
+$$
+Assume that all $f_k$ are measurable, and that the pointwise limit exists:
+$$
+\forall_x: \lim_{k \to \infty} f_k(x) = f(x)
+$$
+Then:
+$$
+\int f(x) dx = \int \lim_{k \to \infty} f_k (x) dx = \lim_{k\to \infty} \int f_k(x) dx
+$$
+
+## Dominated Convergence
+Let $f_n: B \to \mathbb{R}$ with $\left|f_n(x)\right| \leq g(x)$ on $B$, where $g(x)$ is integrable.
+Assume that the pointwise limit exists:
+$$
+\forall_{x \in B}: f(x) := \lim_{n \to \infty} f_n(x)
+$$
+Then
+$$
+\int f(x) dx = \lim_{n \to \infty} \int f_n(x) dx
+$$
 
 
-
-
-
+# TODO
+[Fundamental Theorem of Calculus](Integrale%20&%20Rotationskörper.md#Hauptsatz%20der%20Differential%20und%20Integralrechnung)
+Page 94
 
 
 
