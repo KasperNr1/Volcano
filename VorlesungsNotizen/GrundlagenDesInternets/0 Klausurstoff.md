@@ -103,3 +103,8 @@ Historie aus gesendeten Nachrichten / Acks / Timeouts und vervollständigen unte
 `mpTCP` Multipath TCP Konzeptionell kennen
 
 `LEDBAT` Konzept Kennen
+
+
+Unterschiede zwischen 6to4 (IPv6 Knoten Kommunizieren durch Ipv4 Network)
+und Nat64 Um ipv4 Host im Ipv6 Netz erreichbar zu machen
+
