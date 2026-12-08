@@ -222,9 +222,24 @@ $$
 $$
 
 
-# TODO
-[Fundamental Theorem of Calculus](Integrale%20&%20Rotationskörper.md#Hauptsatz%20der%20Differential%20und%20Integralrechnung)
-Page 94
+# Fundamental Theorem of Calculus
+Let $f: [a,b] \to \mathbb{R}$ be (Riemann-)[integrable](#Integrals) and continuous at $\xi \in [a,b]$.
+Let $c \in [a,b]$ be a constant. Define the function
+$$
+F(x) := \int_c^x f(t) \, dt
+$$
+Then $F$ is [differentiable](#Derivative) at $\xi$ and $F^\prime(\xi) = f(\xi)$.
+
+If $f \in C([a,b])$ then $F \in C^1 ([a,b])$ and $F^\prime(x) = f(x)  \quad \forall_{x \in [a,b]}$ 
+
+
+> [!NOTE] Further reading
+> Also see [Hauptsatz der Differential und Integralrechnung](Integrale%20&%20Rotationskörper.md#Hauptsatz%20der%20Differential%20und%20Integralrechnung)
+
+
+
+
+
 
 
 
