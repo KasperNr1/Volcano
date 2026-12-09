@@ -5,6 +5,7 @@ source: https://www.tml.cs.uni-tuebingen.de/teaching/2026_maths_for_ml/index.php
 date: 2026-11-10
 tags:
   - lecture
+  - LinearAlgebra
 ---
 # Positive Definite Matrices
 A [Matrix](03%20Linear%20Maps%20as%20Matrices.md#Definition%20of%20a%20Matrix) $A \in \mathbb{R}^{n\times n}$ is called 

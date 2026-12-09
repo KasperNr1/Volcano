@@ -5,6 +5,7 @@ source: https://www.tml.cs.uni-tuebingen.de/teaching/2026_maths_for_ml/index.php
 date: 2026-11-26
 tags:
   - lecture
+  - Calculus
 ---
 # Derivatives on $\mathbb{R}^d$ 
 [Regular Derivatives](10%20Derivatives%20and%20Integrals.md#Derivative) work only for functions with one parameter.

@@ -5,6 +5,7 @@ source: https://www.tml.cs.uni-tuebingen.de/teaching/2026_maths_for_ml/index.php
 date: 2026-10-29
 tags:
   - lecture
+  - LinearAlgebra
 ---
 # Determinant
 With the standard basis of $\mathbb{R}^3:$ $e_1 = \left( \begin{array}{}1 \\ 0 \\ 0\end{array}\right)$ $e_2 = \left( \begin{array}{}0 \\ 1 \\ 0\end{array}\right)$ $e_3 = \left( \begin{array}{}0 \\ 0 \\ 1\end{array}\right)$ the linear mapping $T =  \left( \begin{array}{}\lambda_1 & 0 & 0 \\ 0 & \lambda_2 & 0 \\ 0 & 0 & \lambda_3 \end{array}\right)$ stretches each of the basis vector by a constant factor.

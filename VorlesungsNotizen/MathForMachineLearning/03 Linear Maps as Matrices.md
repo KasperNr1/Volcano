@@ -5,6 +5,7 @@ source: https://www.tml.cs.uni-tuebingen.de/teaching/2026_maths_for_ml/index.php
 date: 2026-10-28
 tags:
   - lecture
+  - LinearAlgebra
 ---
 # Definition of a Matrix
 A Matrix has [rectangular Shape](Matrizen.md#Definition) with $m$ rows and $n$ columns

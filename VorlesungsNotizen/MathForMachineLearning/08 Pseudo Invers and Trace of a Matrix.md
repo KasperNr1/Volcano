@@ -5,8 +5,8 @@ source: https://www.tml.cs.uni-tuebingen.de/teaching/2026_maths_for_ml/index.php
 date: 2026-11-12
 tags:
   - lecture
+  - LinearAlgebra
 ---
-
 # Pseudo-Inverse
 For rectangular matrices $A \in \mathbb{R}^{m\times n}$ a `pseudo-inverse` of $A$ is defined as the matrix $A^\# \in \mathbb{R}^{n \times m}$ which satisfies the following conditions:
 1. $AA^\#A =A$ (Nealy inverse)
