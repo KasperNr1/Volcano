@@ -151,7 +151,48 @@ D_vf(\xi) = (\nabla f(\xi))^\top v = \sum_{i=1}^n \frac{\partial f}{\partial x_i
 $$
 We can see that it is easy to find any directional derivative from the [gradient](#Partial%20Derivatives) by simply multiplying its [transpose](Matrizen.md#Transponieren%20einer%20Matrix) with the direction we care about.
 
+The Gradient always gives the direction of the steepest increase.
+To get a normalized vector in this direction we take the gradient and scale it down.
+$$
+v = \frac{\nabla f(\xi)}{\left|\left|\nabla f(\xi)\right|\right|}
+$$
 
+
+# Higher order Derivatives
+If a function is differentiable, all [Partial Derivatives](#Partial%20Derivatives) exist.
+If these partial derivatives are [differentiable](10%20Derivatives%20and%20Integrals.md#Differentiable%20Functions) themselves, we can take their derivatives.
+$$
+\frac{\partial}{\partial x_i} \left(\frac{\partial}{\partial x_j}\right) := \frac{\partial^2 f}{\partial x_i \partial x_j}
+$$
+These are called `second order partial derivatives`.
+
+
+> [!Warn] Order Matters
+> In general, we cannot change the order of the derivatives
+> $$
+> \frac{\partial^2 f}{\partial x_i \partial x_j} \neq \frac{\partial^2 f}{\partial x_j \partial x_i}
+> $$
+>
+> One Example is the function $f(x,y) = \frac{x\cdot y}{x^2 + y^2}$
+> 
+> It has
+> $$
+> \frac{\partial f}{\partial x}(0,y) = y \qquad  \frac{\partial}{\partial y}\left(\frac{\partial f}{\partial x}\right) = 1
+> $$
+> But at $(x,0)$ we have
+> $$
+> \frac{\partial f}{\partial y}(x,0) = 0 \qquad  \frac{\partial}{\partial x}\left(\frac{\partial f}{\partial y}\right) = 0
+> $$
+> 
+
+
+# Hessian
+Let $f: \mathbb{R}^n \to \mathbb{R}$.
+Then we define the `Hessian of f at a point x` by
+$$
+(Hf)_{ij}(x) := \frac{\partial^2 f}{\partial x_i \partial x_j}(x) \quad i,j = 1, \dots , n
+$$
+This means that the Hessian of a function returns a $n$-dimensional [matrix](Matrizen.md#Definition), where $n$ is the number of [Partial Derivatives](#Partial%20Derivatives) that are taken.
 
 
 
