@@ -183,7 +183,22 @@ These are called `second order partial derivatives`.
 > $$
 > \frac{\partial f}{\partial y}(x,0) = 0 \qquad  \frac{\partial}{\partial x}\left(\frac{\partial f}{\partial y}\right) = 0
 > $$
-> 
+>
+>> [!Info] Satz von Schwartz
+> > We can exchange the order if $f$ is [twice continuously differentiable](#Continuously%20Differentiable%20Functions).
+> > We can exchange the order of the first $k$ partial derivatives if $f$ is $k$-times c.t.
+> > 
+> > Also see [Satz von Schwarz](Funktionen%20von%20Mehreren%20Variablen.md#Satz%20von%20Schwarz)
+
+## Continuously Differentiable Functions
+A function $f: \mathbb{R}^n \to \mathbb{R}$ is `continuously differentiable` if all [Partial Derivatives](#Partial%20Derivatives) exist and are [continuous.](09%20Basics%20of%20Calculus.md#Continuity) 
+
+We call a function `twice continuous` if it is continuously differentiable and all partial derivatives are continuously differentiable aswell.
+
+Analogously we define $k$-times continuously differentiable.
+
+We denote $C^k(\mathbb{R}^n, \mathbb{R}^m) = \left\{ f : \mathbb{R}^n \to \mathbb{R}^m \mid f \text{is infinitely many times continuously differentiable}\right\}$ 
+and  $C^\infty(\mathbb{R}^n, \mathbb{R}^m) = \left\{ f : \mathbb{R}^n \to \mathbb{R}^m \mid f \text{is} \; k \; \text{times continuously differentiable}\right\}$ 
 
 
 # Hessian
@@ -195,47 +210,51 @@ $$
 This means that the Hessian of a function returns a $n$-dimensional [matrix](Matrizen.md#Definition), where $n$ is the number of [Partial Derivatives](#Partial%20Derivatives) that are taken.
 
 
+# Special Points
+## Critical Point
+A point $x$ is called a `critical point` if the gradient of $f$ is $0$
+$$
+\nabla f(x) = \begin{pmatrix} 0 \\ \vdots \\ 0\end{pmatrix}
+$$
 
+## Minima / Maxima
+Let $f : \mathbb{R}^n \to \mathbb{R}$
 
+- $f$ has a `local minimum` at $x_0$ if there exists $\varepsilon >0$ such that
+  $$
+  \forall_{x \in B_\varepsilon (x_0)} : f(x) \geq f(x_0)
+  $$
+  
+> [!Tip] The B notation
+> $B_\varepsilon(x_0)$ describes the [set](Intervalle%20und%20Mengen.md#Mengen) of all points that are a distance less than $\varepsilon$ away from $x_0$.
+> 
+> It is sometimes also called the $\varepsilon$-Neighbourhood or the `open ball` with radius $\varepsilon$ that is centered at $x_0$.
 
+- $f$ has a `strict local minimum` at $x_0$ if there exists $\varepsilon >0$ such that
+  $$
+  \forall_{x \in B_\varepsilon (x_0)} : f(x) > f(x_0)
+  $$
+- $f$ has a `global minimum` at $x_0$ if:
+  $$
+  \forall_{x \in \mathbb{R}^n} : f(x) \geq f(x_0)
+  $$
+- $f$ has a `strict global minimum` at $x_0$ if:
+  $$
+  \forall_{x \in \mathbb{R}^n} : f(x) > f(x_0)
+  $$
+> [!Info] Maxima
+> The definitions for the corresponding maximum properties are analogous.
 
+![](TypesOfMinima.png)
 
+Visually we can see that a `strict` extrem value disallows its neighbours to have the same value. The distinction between `local` and `global` determines if the point is the lowest on the entire graph or just in a certain range.
 
+If $f$ is differentiable and $x_0$ is a [Critical Point](#Critical%20Point) that is neither a maximum or a minimum, we call it a saddle point.
 
+### Evaluating Critical Points
+To decide whether the critical point $x_0$ is a [Minima / Maxima](#Minima%20/%20Maxima) we look at the [Hessian](#Hessian) of the function at $x_0$.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+1. If $x_0$ is a `local` min / max then the Hessian $Hf(x_0)$ is positive / negative [Semi-Definite](07%20Positive%20Definite%20Matrices%20and%20SVD.md#Positive%20Definite%20Matrices) 
+2. If $Hf(x_0)$  is [Positive / Negative Definite](07%20Positive%20Definite%20Matrices%20and%20SVD.md#Positive%20Definite%20Matrices), then $x_0$ is a `strict` minimum / maximum
+3. If $Hf(x_0)$ is `indefinite` (Has both, positive and negative [Eigenvalues](04%20Eigenvalues%20and%20Determinant.md#Eigenvalues)) then $x_0$ is a saddle Point
 
