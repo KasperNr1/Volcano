@@ -187,6 +187,139 @@ Der Median kann in machen Verteilungen aussagekräftiger sein als der [Mittelwer
 
 Das $0,25$ und $0,75$ Quantil wird `oberes` oder `unteres Quartil` genannt
 
-
 # Statistische Größen von Stichproben
+Wenn Stichproben vorhanden sind lassen sich die [Statistischen Kenngrößen](#Statistische%20Kenngrößen) mit den bisherigen Methoden nicht berechnen, da diese eine Verteilung voraussetzen.
+
+## Allgemeine Empirische Momente
+Für zeitdiskrete Prozesse gilt:
+$$
+\overline{X^k}(n) = \frac{1}{n} \sum_{0 \leq i < n} X_i^k
+$$
+
+Und Für Zeitkontinuierliche:
+$$
+\overline{X^k}(T) = \frac{1}{T} \int_{0}^T X(t)^k \; dt
+$$
+
+## Empirischer Mittelwert
+Entspricht dem [ersten allgemeinen empirischen Moment](#Allgemeine%20Empirische%20Momente)
+$$
+\overline{X} = \overline{X^1}
+$$
+
+## Empirische Varianz
+Für diskrete Prozesse
+$$
+S^2(n) = \frac{1}{n-1} \cdot \sum_{0 \leq i < n} \left(X_i - \overline{X}\right)^2 = \frac{1}{n-1} \cdot \left(\overline{X^2} - \overline{X^1}\right)^2
+$$
+
+> [!Danger] Vorfaktor
+> Der Faktor $\dfrac{1}{n-1}$ ist wichtig. Wählt man $\dfrac1n$ werden die Ergebnisse zu klein.
+> 
+> ![](Varianztreue.png)
+> 
+> Das liegt daran, dass ein bekannter Mittelwert aus $n$ Werten den Wert $x_n$ festnagelt. Es können also nur die ersten $n-1$ Werte beliebig gewählt werden, um einen gegebenen Mittelwert einzuhalten.
+
+Und für zeitkontinuierliche Prozesse
+$$
+S^2(T) = \frac{1}{T} \cdot \int_{0}^T \left(X(t) - \overline{X}\right)^2 = \overline{X^2} - \overline{X^1}^2
+$$
+
+## Empirische Schiefe
+$$
+\hat{\nu} = \frac{\overline{\left(X - \overline{X}\right)^3}}{\left(S^2\right)^{\frac{3}{2}}} 
+= \frac{n}{(n-1) \cdot (n-2)} \cdot \sum_{i=0}^n \left(\frac{(X_i - \overline{X})}{\sqrt{S^2}}\right)^3
+$$
+[Siehe Wikipedia](https://de.wikipedia.org/wiki/Schiefe_(Statistik)) 
+
+# Messobjekte in Simulationen
+Um auch bei langen Simulationen die Momente effizient zu berechnen werden nicht alle einzelnen Werte gespeichert.
+Es wird lediglich die Zahl der Werte $n$ und die Summe der Potenzierten Werte $\sum x_i^k$ für jedes Moment gehalten.
+
+Auch für Zeitkontinuierliche Messwerte sollen Kenngrößen effizient ermittelt werden können. Etwa wie die im Beispiel gezeigte Warteschlangenlänge zu jedem Zeitpunkt.
+![](TimeContinuousQueueLength.png)
+
+Dabei wird jeder Zeitpunkt $t$ notiert zu dem sich der Zustand verändert, zusammen mit dem Zustand $X_t$.
+
+Initialisiert wird die Messung mit dem Startzeitpunkt $t_\text{start} = t_0$ und dem letzten gemessenen Zeitpunkt $t_\text{stop} = t_0$.
+$X_\text{last} = X_0$.
+
+Zu jeder Zustandsänderung bei Zeitpunkt $t_i$ wird die Summe und die letzen Werte aktualisiert.
+$$
+\Sigma^k = \Sigma^k + (X_\text{last})^k \cdot (t_i - t_\text{last})
+$$
+$$
+X_\text{last} = X_i \qquad t_\text{last} = t_i
+$$
+
+Zum Ende der Simulation im Zeitpunkt $t$ wird schließlich die Endzeit festgestellt und erst danach ein letzter Wert zur Summe addiert.
+$$
+t_\text{stop} = t
+$$
+$$
+\Sigma^k = \Sigma^k + (X_\text{last})^k \cdot (t_\text{stop} - t_\text{last})
+$$
+
+Nun können mit diesen Summen die [Momente](#Momente) bestimmt werden.
+$$
+\overline{X^k} = \frac{\Sigma^k}{t_\text{stop} - t_\text{last}}
+$$
+
+
+> [!Question] Und was ist mit stetigen Werten bei zeitkontinuierlichen Prozessen?
+> Falls die Systemzustände ebenfalls stetig sind, so werden sie in diskrete Intervalle aufgeteilt.
+> Die Zahl der verwendeten Intervalle bestimmt dabei die Präzision der Aussagen.
+> 
+> Anschließend kann wie beschrieben über die nun diskreten Zugehörigkeiten zu den Intervallen gerechnet werden
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
