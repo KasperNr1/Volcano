@@ -4,7 +4,7 @@ Die Rechenleistung zum Training solcher Modelle ist erst seit dem Jahr ~2000 all
 
 # Tensoren
 Ein Tensor ist eine Struktur um Daten in mehrdimensionalen Arrays zu halten. 
-- 0D Tensor oder 'Skalar' ist ein einzelner Zahlenwert 
+- 0D Tensor oder `Skalar` ist ein einzelner Zahlenwert 
 - 1D Tensor ist ein [Vektor](Vektoren%20und%20Vektorräume.md#Vektoren)
 - 2D Tensor ist eine [Matrix](Matrizen.md#Definition)
 - Höhere Dimensionen (n-D Tensor)
