@@ -6,14 +6,83 @@ date: 2026-11-01
 tags:
   - lecture
 ---
-# Inversion
+# Erzeugen von Zufallszahlen
+Um Zahlen nach einer bestimmten Zufallsverteilung zu erzeugen gibt es unterschiedliche Vorgehensweisen.
+Manche Funktionen lassen sich per [Inversion](#Inversion) direkt bestimmen, für solche bei denen dieses Vorgehen nicht möglich ist werden Strategien wie die [Accept Reject Methode](#Accept%20Reject%20Methode) angewandt.
 
-> [!Missing] Video MuS_2-2_3-1 
-> Skript ca. 3.1 
-> Video ab ca. 1h:19min
+Grundlegende Idee ist jedoch, dass ein Computersystem eine Möglichkeit bereitstellt $U(0,1)$ gleichverteilte Zahlen zu erzeugen, die dann in die jeweilige Zielverteilung umgeformt werden.
+
+# Inversion
+Es wird eine Zufallszahl $z_1 \sim U(0,1)$ realisiert.
+Diese Zahl wird mittels der [Verteilungsfunktion](Zufallsvariablen.md#Definition%20Verteilungsfunktion) kann der zugehörige Wert $x_1$ gefunden werden, sodass gilt
+$$
+z_i = F(x_i) \qquad x_i = F^{-1}(z_i)
+$$
+![](InversionMethod.png)
+
+Diese Methode lässt sich nicht generell anwenden, da sie die [Invertierbarkeit](09%20Basics%20of%20Calculus.md#Inverse%20Functions) der Verteilungsfunktion voraussetzt und nicht jede Funktion invertierbar ist.
+
+Für [Exponentialverteilung](#Exponentialverteilung) gilt:
+$$
+z_i = F(x_i) = 1-e^{-\lambda \cdot x_i} \quad \to \quad x_i = -\frac{1}{\lambda}\ln(1 - z_i)
+$$
+
+Für [Erlang Verteilung](#Erlang%20Verteilung) gibt es kein solches Invers.
+Ihre Werte können jedoch ausgewürfelt werden, indem mehrere exponentiell verteilte Werte bestimmt und addiert werden.
+
+
+> [!INFO] Approximationen
+> Manche Funktionen lassen sich nicht auf leichtem Wege bauen.
+> Eventuell ist es jedoch ausreichend präzise, die Funktion durch eine Ähnliche zu ersetzen, die leicht invertierbar ist und somit kleinere Abweichungen in Kauf zu nehmen.
+
+
+> [!Warning] Nicht immer Machbar
+> Für manche Funktionen ist eine Inversion nicht möglich, oder selbst die Approximation nicht (in sinnvoller Zeit) berechenbar. 
 
 # Accept Reject Methode
-Effizienz hängt stark von der Wahl der Majorante ab.
+Ist ein indirekter Ansatz der sich immer anwenden lässt.
+
+Es werden Stichprobenwerte $Y$ generiert, die in einem zweiten Schritt akzeptiert oder verworfen werden.
+
+Für die Verteilungsdichtefunktion $f(x)$ muss eine Majorante $t(x)$ gefunden werden. Dabei soll $t(x)$ leicht integrierbar sein.
+$$
+c = \int t(x) \; dx \geq \int f(x) \; dx = 1
+$$
+Das Integral dieser Majorante ist mindestens $1$. Somit muss sie normiert werden um eine Dichtefunktion zu erhalten
+$$
+r(x) = \frac{1}{c} \cdot t(x)
+$$
+Diese Funktion ist somit ebenfalls leicht integrierbar und liefert die Verteilungsfunktion 
+$$
+R(x) = \int r(x) \; dx
+$$
+
+Es wird ein $Y$ gemäß der Verteilungsfunktion $R(x)$ generiert.
+Generiere eine weitere Zufallszahl $U \sim U(0,1)$.
+
+$Y$ wird als ein Wert der zu erstellenden Verteilung akzeptiert, falls 
+$$
+U \leq \frac{f(Y)}{t(Y)}
+$$
+Andernfalls wird dieser Wert für $Y$ verworfen und ein nächster gewählt.
+
+
+![](AcceptRejectMethod.png)
+In der Grafik lässt sich erkennen, dass der Reject-Bereich mit dem Abstand zwischen der Majorante und der grundlegenden Funktion steigt.
+Ein möglichst kleiner Abstand zwischen den beiden Funktionen führt somit zu deutlich weniger abgelehnten Werten und ist somit schneller in der Berechnung.
+
+
+> [!Tip] Intuition
+> Die beliebig gewählte Majorante bestimmt welche Werte für $Y$ häufiger `vorgeschlagen` werden.
+> Falls $r(x)$ an einer Stelle mit sehr hoher Wahrscheinlichkeit einen Wert liefert, der in der Zielfunktion sehr selten ist, so ist der Reject Bereich groß und die Werte werden meist verworfen.
+> 
+> Falls die Zielfunktion ebenfalls sehr gering ist, so kommt der Wert nur selten als Vorschlag, wird aber schnell akzeptiert da der Reject-Bereich im Verhältnis sehr klein ist.
+> 
+> Wenn beide Funktionen einem Wert eine große Wahrscheinlichkeit zuordnen, so ist ebenfalls der Accept Bereich groß.
+> 
+> Eine Situation, bei der $r(x)$ die Häufigkeit eines Wertes unterschätzt ist ausgeschlossen, da es sich per Definition um eine Majorante handelt die mindestens die echten Häufigkeiten als Werte verwendet.
+
+
 
 ## Beispiel Accept-Reject
 Erzeugung einer Zufallsvariable gemäß der $\text{beta}(3,4)$ Verteilungsfunktion.
