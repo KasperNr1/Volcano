@@ -6,7 +6,8 @@ date: 2026-10-25
 tags:
   - lecture
 ---
-Die Abbildgung zeigt die verschiedenen Klassen von Simulationsmodellen.
+# Klassen von Simulationen
+Die Abbildung zeigt die verschiedenen Klassen von Simulationsmodellen.
 Die Präzisesten Werte liefert Messung am echten System, wobei der Aufwand höher ist die Messungen alle exakt durchzuführen.
 In Abstrakten Modellen wird die Simulation auf einige wenige Kernelemente des Systems beschränkt und ist damit deutlich einfacher.
 
@@ -77,7 +78,7 @@ Es gibt allerdings auch Ereignisse, die nicht zu Zustandsänderungen führen.
   Zu diesem Zeitpunk wird eine Event Routine ausgeführt, die eine Aktion im System verursacht und z.B. den Systemstatus verändern kann.
   Die `Event Chain` verwaltet diese Ereignisse
 - Statistic Counters
-  Sind Variablen zur Speicherung von statistischen Informationen über das System
+  Sind [Variablen zur Speicherung von statistischen Informationen](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Messobjekte%20in%20Simulationen) über das System
 	- Diskrete Zähler, z.B. Paketgrößen
 	- Time-weighted Counters, z.B. Warteschlangenlängen
 	- [Momente](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Zentrale%20Momente), Konfidenzintervalle, Output-Generierung
