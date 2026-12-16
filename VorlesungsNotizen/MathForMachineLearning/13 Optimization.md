@@ -129,9 +129,15 @@ $$
 $$
 The `condition Number`.
 
+It always holds that $\mu \leq \beta$ and thus $\kappa \geq 1$
+
 This is the same number as the ratio of largest Eigenvalue to the smallest .
 
-This condition Number will be important for [Gradient Descent](#Gradient%20Descent).
+This condition Number will be important for [Gradient Descent](14%20First%20and%20Second%20Order%20Methods.md#Gradient%20Descent).
+
+Intuitively we can think that the condition number is close to $1$ when the contour lines are close to being a circle
+![](ConditionNumberIntuition.png)
+And $\kappa$ is larger for shapes that are further away from a circle.
 
 ## Jensens Inequality
 For a [Convex function](#Convex%20functions) $f$:
@@ -175,56 +181,84 @@ The [Set](Intervalle%20und%20Mengen.md#Mengen) of feasible points of a convex op
 - The intersection of convex sets is convex
 
 ![](ConvexSetOfFeasiblePoints.png)
-If the set of feasible points is not convex, some algorithms like [Gradient Descent](#Gradient%20Descent) will not work.
+If the set of feasible points is not convex, some algorithms like [Gradient Descent](14%20First%20and%20Second%20Order%20Methods.md#Gradient%20Descent) will not work.
 
-# BOOKMARK: TODO
-Continue on Optimization-Slide 27 Linear Optimization Problems
+## Linear Optimization Problems
+Given $c \in \mathbb{R}^d, A \in \mathbb{R}^{m \times d}, b \in \mathbb{R}^d$ a linear program in standard form looks as follows
+$$
+\min_{x \in \mathbb{R}^d} c^t x \quad \text{subject to} \quad Ax-b \leq 0
+$$
+The objective is a linear objective Function
+The constraints are linear
 
-# Gradient Descent
+A linear program is a special case of a convex optimization problem.
+
+The Geometric structure of the domain is a polyhedron (because of the linear constraints)
+![](Pasted%20image%2020261216144045.png)
+If the set of feasible points is bounded, the optimum sits in one of the corners.
+
+The `simplex algorithm` jumps from corner to corner and can find the optimal solutions for linear problems in a very efficient and clever way.
+
+## Different Kinds of Problems
+### Quadratic optimization problem
+Quadratic optimization problems are given by the standard form:
+$c \in \mathbb{R}^d, Q \in \mathbb{R}^{d\times d}$ and symmetric, $A \in \mathbb{R}^{m \times d}, b \in \mathbb{R}^m, B \in \mathbb{R}^{k \times d}, r \in \mathbb{R}^k$ 
+$$
+\min_{x \in \mathbb{R}^d} \frac{1}{2} x^t Qx + c^t x \qquad \text{subject to:} \quad Ax \leq b, Bx = r
+$$
+The objective is a `quadratic objective`
+The constraints are `linear constraints`.
+
+If $Q$ is [Positive Definite](07%20Positive%20Definite%20Matrices%20and%20SVD.md#Positive%20Definite%20Matrices), then the problem is convex.
+
+### Other kinds
+We distinguish different kinds of problems
+- Diskrete / or not
+- Do first [Derivatives](10%20Derivatives%20and%20Integrals.md#Derivative) exist ([Gradient Descent](14%20First%20and%20Second%20Order%20Methods.md#Gradient%20Descent), first order methods)
+- Do second derivatives exist? ([Hessian](12%20Derivatives%20with%20more%20Dimensions.md#Hessian), Second order methods)
+- [Convex](#Convexity) / non-convex
+- Does the function have multiple (local / global) [Minima / Maxima](12%20Derivatives%20with%20more%20Dimensions.md#Minima%20/%20Maxima)?
+
+## Equivalent Optimization Problems
+Consider the problem
+$$
+\min_{x \in \mathbb{R}} f(x) \qquad \text{subject to:} \quad x \in C
+$$
+Let $h: \mathbb{R} \to \mathbb{R}$ be a strictly monotonous function and consider 
+$$
+\min_{x \in \mathbb{R}} h(f(x)) \qquad \text{subject to:} \quad x \in C
+$$
+
+The two are `equivalent optimization problems`
+They have the same solutions.
+
+This might help in cases where we try to optimize a non-convex function like $\sqrt{x}$.
+Applying $h = x^4$ gives us the equivalent problem ${\sqrt{x}}^4 = x^2$ that is convex and has the same solutions.
 
 
+## Change of variables
+Consider a [Bijective](Gruppen%20Ringe%20und%20Körper.md#Bijektiv) mapping $\Phi: \mathbb{R} \to \mathbb{R}$ , and assume that its image covers the set $C \subset \mathbb{R}$ . Then the two problems
+$$
+\min_x f(x) \qquad \text{s.t.} \quad x \in C \\
+\min_y f(\Phi(y)) \qquad \text{s.t.} \quad \Phi(y) \in C
+$$
+are equivalent.
+
+One useful example is the problem
+$$
+\min x+y \qquad \text{s.t.} \quad x^2 + y^2 = 1
+$$
+Using polar coordinates $x = \cos \theta, y = \sin \theta$ The problem becomes
+$$
+\min cos(\theta) + sin \theta
+$$
+Without any constraints (Because they are automatically satisfied through the new variables)
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+> [!NOTE] Other Transformations
+> There are lots of other tricks like this
+> - Eliminating equality constraints
+> - Introducing Slack variables
+> - ...
+>   
+>   They can make a very big difference in practice
