@@ -12,6 +12,15 @@ A [Matrix](03%20Linear%20Maps%20as%20Matrices.md#Definition%20of%20a%20Matrix) $
 - `Positive Definite (pd)` if $x^T Ax > 0$ for all $x \in \mathbb{R}^n \setminus \left\{0\right\}$ 
 - `Positive semi-definite (psd)` if $x^T Ax \geq 0$ for all $x \in \mathbb{R}^n$ 
 
+
+> [!Tip] Intuition
+> For [Symmetric matrices](06%20Orthogonal%20basis%20and%20projections.md#Symmetric%20matrices) positive Definiteness is equivalent to having all the [Eigenvalues](04%20Eigenvalues%20and%20Determinant.md#Eigenvalues) be positive.
+> 
+> Semi-Definiteness also allows the Eigenvalues to be $0$.
+> 
+
+Negative (semi) definiteness are defined analogously with the signs inverted.
+
 ## Gram Matrices
 A matrix $A$ is called a `Gram Matrix` if there exists a set of vectors $v_1, v_2, \dots v_n$ such that:
 $$
