@@ -187,6 +187,21 @@ Der Median kann in machen Verteilungen aussagekräftiger sein als der [Mittelwer
 
 Das $0,25$ und $0,75$ Quantil wird `oberes` oder `unteres Quartil` genannt
 
+## Modus
+Der Modus ist der Wert einer Verteilung, mit der höchsten Eintrittswahrscheinlichkeit.
+Bei der [Normalverteilung](Normalverteilung.md#Die%20Gauß’sche%20Normalverteilung) fallen Modus und [Erwartungswert](#Erwartungswert) auf den Mittelpunkt, da die Verteilung [symmetrisch](#Schiefe) ist.
+
+Beispielsweise an einem Glücksspiel lässt sich der Unterschied gut darstellen
+$$
+\begin{array}{rl}
+99\% & 0 \\
+1\% & 100
+\end{array}
+$$
+Mit einer Wahrscheinlichkeit von $99\%$ gewinnt man $0$, somit ist $0$ der häufigste Wert und damit der Modus der Verteilung.
+
+Der Erwartungswert ist $0.01 * 100 = 1$, also ein Wert der so nie eintreten kann. 
+
 # Statistische Größen von Stichproben
 Wenn Stichproben vorhanden sind lassen sich die [Statistischen Kenngrößen](#Statistische%20Kenngrößen) mit den bisherigen Methoden nicht berechnen, da diese eine Verteilung voraussetzen.
 

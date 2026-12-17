@@ -104,21 +104,31 @@ Es wird geprüft, ob $U \leq \dfrac{f(Y)}{c(Y)}$ gilt. In diesem Fall also $U \l
 
 # Kontinuierliche Verteilungsfunktionen
 ## Gleichverteilung
+
+Alle möglichen Werte haben die exakt selbe Wahrscheinlichkeit.
+
+![](uniform.png)
+
 - Dichtefunktion $f(x) = \dfrac{1}{b-a}, X\in[a,b]$
 - Verteilungsfunktion $F(x) = \dfrac{(x-a)}{(b-a)}$ 
 - Range $[a,b]$
 - Erwartungswert $E[X] = \dfrac{a+b}{2}$
 - Varianz $VAR[X] = \dfrac{(b-a)^2}{12}$
-- Mode: nicht definiert
+- [Mode](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Modus): nicht definiert
 - Erzeugung durch [Inversion](#Inversion) $U \sim U(0,1), X = a + (b-a)U$
 
 ## Exponentialverteilung
+
+Beschreibt die Abstände zwischen benachbarten, [gleichverteilten](#Gleichverteilung) zufällig gewählten Werten.
+
+![](exponential.png)
+
 - Dichtefunktion $f(x) = \lambda \cdot e^{-\lambda \cdot x}$ für $x \geq 0$ 
 - Verteilungsfunktion $F(x) = 1 - e^{\lambda \cdot x}$
 - Range $[0, \infty)$ 
 - $E[X] = \dfrac{1}{\lambda}$
 - $VAR[X] = \dfrac{1}{\lambda^2}$
-- $c_{\text{var}} = 1$
+- [Variationskoeffizient](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Variationskoeffizient) $c_{\text{var}} = 1$
 - Mode: $0$
 - Erzeugung durch [Inversion](#Inversion): $U \sim U(0,1), X = -\dfrac{\ln(U)}{\lambda}$ 
 - Exponentiell verteilte Zwischenankunftszeiten ergeben einen Poisson-Prozess
@@ -138,6 +148,8 @@ $$
 ## Erlang Verteilung
 Die Erlang-k Verteilung beschreibt die Summe von $k$ [exponentiell](#Exponentialverteilung) verteilten Zufallsvariablen.
 
+![](erlang_k.png)
+
 - Dichtefunktion $f(x) = \left\{ \begin{array}{}\dfrac{\left(\lambda x\right)^{k-1}}{\left(k-1\right)!}\cdot \lambda \cdot e^{-\lambda x} & x \geq 0 \\ 0 & x < 0 \end{array}\right.$
 - Verteilungsfunktion $F(x) = \left\{\begin{array}{} 1-e^{-\lambda x } \cdot \sum_{0\leq i < k} \frac{\left(\lambda x\right)^i}{i!} & x \geq 0 \\ 0 & x < 0\end{array}\right.$
 - Range $[0, \infty)$
@@ -148,8 +160,15 @@ Die Erlang-k Verteilung beschreibt die Summe von $k$ [exponentiell](#Exponential
 - Erzeugung durch [Inversion](#Inversion)
   $U_i \sim U(0,1), X = \sum_{0 \leq i < k} - \frac{1}{\lambda} \cdot \ln(U_i) = - \frac{1}{\lambda} \ln \left(\prod_{0\leq i < k} U_i \right)$
 
+
+> [!Tip] Intuition
+> Währen die Erlang-K Verteilung als Summe von mehreren Zufallsvariablen durch ein “In Reihe Schalten” gedacht werden kann existiert auch die “Parallelschaltung”.
+> In der [Hyperexponentialverteilung](#Hyperexponentialverteilung) wird für jeden generierten Wert zufällig eine [Exponentialverteilung](#Exponentialverteilung) ausgewählt, die diesen Ausgabewert alleine bestimmt.
+
 ## Hyperexponentialverteilung
 Die Zufallsvariable $X \sim H(\lambda_i, p_i, 0\leq i < k)$ ist hier eine Kombination von $k$ einzelnen exponentialverteilten Zufallsvariablen.
+
+![](hyperexponential.png)
 
 Dabei wird die exponentialverteilte Zufallsvariable $i$ mit einer Wahrscheinlichkeit von $p_i$ als Ausgabe der Hyperexponentialverteilung ausgewählt. 
 ![](Pasted%20image%2020261101102959.png)
@@ -173,3 +192,20 @@ Die Kenngrößen sind somit die mit $p$ gewichteten Mittelwerte der Kenngrößen
 Alle Funktionen besitzen einen Wertebereich von $[0,\infty)$ und konvergiergen für $\lim_{x \to \infty}$ gegen $0$. 
 Ebenfalls ist der Mittelwert aller gezeichneten Funktionen exakt $1$.
 
+## Normalverteilung
+Siehe Artikel zu [Normalverteilung](Normalverteilung.md)
+
+- Verteilungsfunktion $f(x) = \frac{1}{\sqrt{2 \cdot \pi \cdot \sigma^2}}\cdot e^{-\left(\frac{\left(x - \mu\right)^2}{2 \sigma}\right)}$ 
+- Range $(-\infty, \infty)$ 
+- $E[X] =\mu$
+- $VAR[X] = \sigma^2$
+- Erzeugung durch [Accept Reject Methode](03%20Verteilungsfunktionen.md#Accept%20Reject%20Methode)
+  1. Bestimmung von $U_1, U_2$, wobei die beiden Variablen [stochastisch unabhängig](Bedingte%20Wahrscheinlichtkeit.md#Stochastische%20Unabhängigkeit) sein müssen.
+  2. $V_i = 2U_i -1$ 
+  3. $W = V_1^2 + V_2^2$
+  4. Falls $W \leq 1$ 
+	  - Accept
+	  - $Y = \sqrt{\dfrac{-2 \ln W}{W}}$ 
+	  - Man erhält zwei normalverteilte Werte $X_1 = V_1 \cdot Y$ und $X_2 = V_2 \cdot Y$
+  5. Sonst Reject
+	  - Man erhält keinen neuen Wert und versucht in einer nächsten Iteration erneut.

@@ -6,4 +6,4 @@ Warum also ist die im Bild gezeigte Kurve von r(x) qualitativ anders zu der von 
 
 
 # Lesezeichen
-[Accept Reject Methode](03%20Verteilungsfunktionen.md#Accept%20Reject%20Methode) ist vollständig, danach mit 3.2 weitermachen.
+Mit [05 Fehler und Konfidenzintervalle](05%20Fehler%20und%20Konfidenzintervalle.md) weitermachen.

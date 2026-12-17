@@ -6,28 +6,12 @@ date: 2026-11-01
 tags:
   - lecture
 ---
-# Anhang zu [03 Verteilungsfunktionen](03%20Verteilungsfunktionen.md)
-## Normalverteilung
-Siehe Artikel zu [Normalverteilung](Normalverteilung.md)
-
-- Verteilungsfunktion $f(x) = \frac{1}{\sqrt{2 \cdot \pi \cdot \sigma^2}}\cdot e^{-\left(\frac{\left(x - \mu\right)^2}{2 \sigma}\right)}$ 
-- Range $(-\infty, \infty)$ 
-- $E[X] =\mu$
-- $VAR[X] = \sigma^2$
-- Erzeugung durch [Accept Reject Methode](03%20Verteilungsfunktionen.md#Accept%20Reject%20Methode)
-  1. Bestimmung von $U_1, U_2$, wobei die beiden Variablen [stochastisch unabhängig](Bedingte%20Wahrscheinlichtkeit.md#Stochastische%20Unabhängigkeit) sein müssen.
-  2. $V_i = 2U_i -1$ 
-  3. $W = V_1^2 + V_2^2$
-  4. Falls $W \leq 1$ 
-	  - Accept
-	  - $Y = \sqrt{\dfrac{-2 \ln W}{W}}$ 
-	  - Man erhält zwei normalverteilte Werte $X_1 = V_1 \cdot Y$ und $X_2 = V_2 \cdot Y$
-  5. Sonst Reject
-	  - Man erhält keinen neuen Wert und versucht in einer nächsten Iteration erneut.
-
 # Diskrete Verteilungsfunktionen
 ## Deterministische Verteilung
 Die primitive Verteilung gibt binär $0$ oder $1$ aus, je nachdem ob die Eingabe dem Parameter $\gamma$ entspricht
+
+![](deterministic.png)
+
 - Verteilung $x(i) = \left\{\begin{array}{}1 & \text{für } i=\gamma \\ 0 & \text{sonst} \end{array}\right.$ 
 - $E[X] = \gamma$
 - $VAR[X] =0$ 
@@ -60,6 +44,9 @@ Die primitive Verteilung gibt binär $0$ oder $1$ aus, je nachdem ob die Eingabe
 ## Bernoulli Verteilung
 Beschreibt ein Zufallsexperiment mit exakt zwei möglichen Ausgängen.
 Klassisches Beispiel ist der Münzwurf.
+
+![](bernoulli.png)
+
 - Verteilung $p(k) = \left\{\begin{array}{}1-p & \text{if} & k=0 \\ p & \text{if} & k=1 \\ 0 & \text{else} \end{array}\right.$  
 - $E[X] = p$
 - $VAR[X] =p \cdot (1-p)$ 
@@ -70,6 +57,9 @@ Klassisches Beispiel ist der Münzwurf.
 ## Binomialverteilung
 Beschreibt die Erfolge eines mehrfach wiederholten [Bernoulli Versuchs](#Bernoulli%20Verteilung)
 Siehe auch [Binomialverteilung](Spezielle%20Verteilungen.md#Binomialverteilung)
+
+![](binomial.png)
+
 - $p(k) = \binom{n}{k} \cdot p^k \cdot (1 - p)^{n-k}$  
 - $E[X] = n\cdot p$
 - $VAR[X] = n \cdot p \cdot (1-p)$ 
@@ -83,6 +73,14 @@ Siehe auch [Binomialverteilung](Spezielle%20Verteilungen.md#Binomialverteilung)
 > Für $n \to \infty$ kann die Binomialverteilung durch die Normalverteilung $N(E[X], VAR[X])$ approximiert werden.
 
 ## Polynomialverteilung
+Ist eine allgemeinere Variante der [Binomialverteilung](#Binomialverteilung) mit mehr als nur zwei Möglichkeiten. Bei mehreren Ziehungen mit Zurücklegen werden werden mehrere Bedingungen verlangt, die gleichzeitig erfüllt sein müssen.
+
+$$
+P(X_i = k_i, \quad 0 \leq i < m) = \frac{n!}{\prod_{0 \leq i < m} k_i!} \cdot \prod_{0 \leq i < m} p_i^{k_i}
+$$
+
+![](multinomial.png)
+
 Beispiel bei Urnen-experimenten mit mehreren Farben von Kugeln.
 
 - Rot $\frac12$
@@ -92,19 +90,16 @@ Beispiel bei Urnen-experimenten mit mehreren Farben von Kugeln.
 Wahrscheinlichkeit für “Rot=2, Grün=1, Blau=1” bei 4 gezogenen Kugeln mit Zurücklegen.
 
 $$
-P(X) = \frac{4!}{2! \cdot 1! \cdot 1!} \cdot \left(\frac{1}{2}\right)^2 \cdot \frac{1}{3} \cdot \frac16 = \frac{1}{6}
+P(\text{Rot}=2, \text{Grün}=1, \text{Blau}=1) = \frac{4!}{2! \cdot 1! \cdot 1!} \cdot \left(\frac{1}{2}\right)^2 \cdot \left(\frac{1}{3}\right)^1 \cdot \left(\frac16\right)^1 = \frac{1}{6}
 $$
-
-> [!Missing] Fehlt
-> Skript Kapitel 3:
-> Abschnitt 3.3.6
-
-
 ## Geometrische Verteilung
 Beschreibt die Anzahl der Fehlversuche bis zum Erfolg eines [Bernoulli Experiments](#Bernoulli%20Verteilung).
+
+![](geometric.png)
+
 - $p(k) = (1-p)^k \cdot p, k\geq 0$ 
 - Verteilungsfunktion $F(x) = 1 - (1-p)^{\left\lfloor x \right\rfloor + 1}$ 
-- $E[X] = \dfrac{1-p}{p}, p\geq0$ 
+- $E[X] = \dfrac{1-p}{p}, p > 0$ 
 - $VAR[X] = \dfrac{1-p}{p^2}$ 
 - $c_\text{var}[X] = \dfrac{1}{\sqrt{1-p}}$ 
 - Mode $0$ 
@@ -114,24 +109,22 @@ Beschreibt die Anzahl der Fehlversuche bis zum Erfolg eines [Bernoulli Experimen
 ### Um 1 Verschobene Geometrische Verteilung
 Beschreibt die Anzahl aller Versuche bis das Bernoulli Experiment einen Erfolg erzielt anstelle nur die Zahl der Fehlversuche.
 
+![](shifted_geometric.png)
+
 - $p(k) = (1-p)^{k-1} \cdot p, k\geq 1$ 
 - Verteilungsfunktion $F(x) = 1 - (1-p)^{\left\lfloor x \right\rfloor}$ 
-- $E[X] = \dfrac{1-p}{p}+1, p\geq0$ 
+- $E[X] = \dfrac{1}{p}, p>0$ 
 - $VAR[X] = \dfrac{1-p}{p^2}$ 
 - $c_\text{var}[X] = \sqrt{1-p}$ 
-
-
-> [!Error] Korrektur
-> Erwartungswert der Geometrischen Verteilung ist 1/p? Ist das gleich wie der obere Term?
-> Um 1 Verschoben scheint korrekt.
-
 
 > [!Warning] Namenskonvention
 > Die um 1 verschobene Variante wird in der Literatur teilweise auch einfach als ‘Geometrische Verteilung’ bezeichnet. 
 
-
 ## Negativ-Binomiale Verteilung
 Ähnlich wie die [Geometrische Verteilung](#Geometrische%20Verteilung) die Fehlversuche bei einem [Bernoulli Experiment](#Bernoulli%20Verteilung) beschreibt, wird durch diese Verteilung die Anzahl der Fehlversuche beschrieben bis bei einem [Binomialverteilten Experiment](#Binomialverteilung) $s$ erfolgreiche Versuche eintreten.
+
+![](negative_binomial.png)
+
 Die Verteilung kann auch als Summe von geometrischen Verteilungen dargestellt werden.
 $\text{NegBin}(s,p) \sim \sum_{0 \leq i <s} \text{Geom}(p)$ 
 
@@ -156,13 +149,16 @@ Für sehr große $p$ und $s$ nähert sich die Verteilung der [Poissonverteilung]
 
 ## Poisson-Verteilung
 Sie beschreibt die Anzahl der Ankünfte in einem Intervall wobei die Zwischenankunftszeiten [exponentiell verteilt](03%20Verteilungsfunktionen.md#Exponentialverteilung) sind.
-Der Parameter $y$ ist gleichzeitig der Erwartungswert der Verteilung.
-- $p(k) = \dfrac{y^k}{k!} \cdot e^{-y}$ 
-- $P(X \leq x) = e^{-y} \cdot \sum_{0 \leq k \leq x} \dfrac{y^k}{k!}$
-- $E[X] = y$
-- $VAR[X] = y$
-- $c_{\text{var}} = \dfrac{1}{\sqrt{y}}$ 
-- Mode $\left\{ \begin{array}{}y \; \text{und} \; y-1 & \text{falls} \; y \; \text{ganzzahlig} \\ \lfloor y \rfloor & \text{sonst}\end{array} \right.$ 
+
+![](poisson.png)
+
+Der Parameter $\lambda$ ist gleichzeitig der Erwartungswert der Verteilung.
+- $p(k) = \dfrac{\lambda^k}{k!} \cdot e^{-\lambda}$ 
+- $P(X \leq x) = e^{-\lambda} \cdot \sum_{0 \leq k \leq x} \dfrac{\lambda^k}{k!}$
+- $E[X] = \lambda$
+- $VAR[X] = \lambda$
+- $c_{\text{var}} = \dfrac{1}{\sqrt{\lambda}}$ 
+- Mode $\left\{ \begin{array}{}\lambda \; \text{und} \; \lambda-1 & \text{falls} \; \lambda \; \text{ganzzahlig} \\ \lfloor \lambda \rfloor & \text{sonst}\end{array} \right.$ 
 
 
 > [!Info] Praktische Implementierung
