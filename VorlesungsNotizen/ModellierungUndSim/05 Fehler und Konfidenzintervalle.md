@@ -35,7 +35,8 @@ Es soll aus einer vorliegenden Stichprobe eine Aussage über $E[X]$ getroffen we
 Durch Einsetzen der Definition für $Z_n$ und Umformung der obigen Gleichung ergibt sich der [Erwartungswert](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Erwartungswert) durch die folgenden beiden Terme beschränken.
 $$
 l(n, \alpha) = \overline{X}(n) - z_{1-\frac{\alpha}{2}} \cdot \sqrt{\frac{S^2(n)}{n}}
-$$ Als Lower Bound $l(n, \alpha)$ und mit dem symmetrischen upper Bound $u(n, \alpha)$
+$$
+Als Lower Bound $l(n, \alpha)$ und mit dem symmetrischen upper Bound $u(n, \alpha)$
 $$
 u(n, \alpha) = \overline{X}(n) + z_{1-\frac{\alpha}{2}} \cdot \sqrt{\frac{S^2(n)}{n}}
 $$
@@ -47,22 +48,63 @@ Diese Wahrscheinlichkeit wird auch `Konfidenzniveau` und $\alpha$ als `Signifika
 Der Wurzelterm $\sqrt{\frac{S^2(n)}{n}}$ wird `Standardfehler` (eng. `standard error`) genannt.
 
 ## Sonderfall bei kleinem Stichprobenumfang
+Für kleine Stichprobenumfänge mit $n$ Elementen nimmt man das $1-\frac{\alpha}{2}$-Quantil $t_{n-1, 1-\alpha/2}$ der [Student-t Verteilung](08%20Unüberwachtes%20Lernen.md#^3ea6b8)  mit $n-1$ Freiheitsgraden zur Berechnung des Konfidenzintervalls.
 
-> [!TODO] Kapitel 4. MuS
-> 4.5
+Ihre [Verteilungsdichtefunktion](Zufallsvariablen.md#Definition%20Diskrete%20ZV) lautet:
+$$
+f_{n-1}(t) = \frac{1}{\sqrt{\left(n-1\right) \cdot \pi}} \cdot \frac{\Gamma\left(\frac{n}{2}\right)}{\Gamma\left(\frac{n-1}{2}\right)} \cdot \left(1 + \frac{t^2}{n-1} \right)^{-\dfrac{n}{2}}
+$$
+
+Die Student-t Verteilung konvergiert für $n \to \infty$ gegen die [Standardnormalverteilung](Normalverteilung.md#Die%20Standardnormalverteilung).
+Sie ist generell flacher und hat eine größere [Varianz](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Varianz).
+
+Falls die Zufallsvariablen $X_1, \dots, X_n$ normalverteilt sind, ist das Konfidenzintervall exakt.
+
+Je [schiefer](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Schiefe) die Verteilung der Stichprobenwerte ist, desto kleiner ist der Prozentsatz der Konfidenzintervalle, die den wahren Wert $E[X]$ tatsächlich beinhalten.
+
+Das Konfidenzintervall wird auch als `Student-t-Vertrauensintervall` bezeichnet.
 
 
+# Konfidenzintervalle für Wahrscheinlichkeiten
+Für ein Merkmal $A$  soll die Eintrittswahrscheinlichkeit $\hat{p}$ simulativ ermittelt werden.
+Wenn bei $n$ Versuchen $k$ das Merkmal aufweisen, so ist die empirische Wahrscheinlichkeit 
+$$
+\hat p = \frac{k}{n}
+$$
+Wie [hier gezeigt](#Konfidenzintervalle%20für%20Mittelwerte) kann man die Konfidenzintervalle zu der gesuchten Wahrscheinlichkeit berechnen indem man Konfidenzintervalle zum empirischen Mittelwert von $n$ [Bernoulli Versuchen](04%20Diskrete%20Verteilungen.md#Bernoulli%20Verteilung) mit Hilfe der [empirischen Varianz](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Empirische%20Varianz) bestimmt.
 
+Ziel im folgenden ist es, die Wahrscheinlichkeit zu bestimmen, ohne dabei die [empirische Varianz](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Empirische%20Varianz) bestimmen zu müssen.
+Idee ist die Annahme, dass die Anzahl der Elemente mit dem gesuchten Merkmal [Binomialverteilt](04%20Diskrete%20Verteilungen.md#Binomialverteilung) ist.
+$$
+Y = \hat p = \frac kn = \frac{\text{binom}(n,p)}{n}
+$$
+Der Erwartungswert $E[Y]$ ist dabei der gesuchte Parameter $p$ einer binomialverteilung.
+$$
+\text{VAR}[Y] = \frac{p \cdot (1-p)}{n}
+$$
+$Y$ ist für große $n$ annähernd normalverteilt.
+$\hat p$ ist der Schätzwert für $p$.
 
+Somit ist der normierte Schätzfehler approximativ [standardnormal-verteilt](Normalverteilung.md#Die%20Standardnormalverteilung)
+$$
+\dfrac{\hat p - p}{\sqrt{\dfrac{\hat p \cdot (1 - \hat p)}{n}}} \sim N(0,1)
+$$
 
+Das approximative Konfidenzintervall lässt sich analog zu den [Konfidenzintervallen für Mittelwerte](#Konfidenzintervalle%20für%20Mittelwerte) mit der statistischen Sicherheit $1-\alpha$ bestimmen.
+$$
+\left[\hat p - z_{1 - \alpha / 2} \cdot \sqrt{\dfrac{\hat p \cdot (1 - \hat p)}{n}}, \quad \hat p + z_{1 - \alpha / 2} \cdot \sqrt{\dfrac{\hat p \cdot (1 - \hat p)}{n}} \;\right]
+$$
 
+# Fehlerbalken
+4.7
+# Boxplots
+# Achsenskalierung
+## Darstellen von Exponentiellem Wachstum
+## Darstellen von Logarithmischem Wachstum
+## Darstellen von Polynomiellem Wachstum
+## Darstellen von Linearem Wachstum
+4.9
 
-Bei empirischer Messung von Daten kann ein Intervall berechnet werden, in dem der Echte Mittelwert der zugrundeliegenden Verteilung tatsächlich liegt.
-
-> [!Missing] Aufschrieb unvollständig
-> Die Herleitung und genaue Definition / Bedeutung der Konfidenzintervalle fehlt noch. 
-> Im Skript sind die Abschnitte um ca. 4.5 relevant.
-> Im [Video](https://unitc-my.sharepoint.com/personal/iinme01_cloud_uni-tuebingen_de/_layouts/15/stream.aspx?id=%2Fpersonal%2Fiinme01%5Fcloud%5Funi%2Dtuebingen%5Fde%2FDocuments%2FTeaching%2DGITs%2Fmodellierung%5Fund%5Fsimulation%2FOnline%2FVideos%2FMuS%5F3%2D3%5F4%2D1%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Eb5beceeb%2D6de2%2D479e%2D950f%2Dfe232a44970b) von 1:09:00 bis Ende (ca 100 Minuten)
 
 # Statistische Grundlage (Part 2)
 ## Kovarianz

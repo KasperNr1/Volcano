@@ -73,6 +73,8 @@ In vielen kleinen Schritten werden die Punkte im Zielraum verschoben. Dabei soll
 > 
   ![StudendVsNormal](StudendVsNormal.png) 
 
+^3ea6b8
+
 ---
 
 In Python wird der Algorithmus folgendermaßen angewandt
