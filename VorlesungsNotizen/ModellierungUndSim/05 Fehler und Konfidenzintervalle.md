@@ -6,6 +6,57 @@ date: 2026-11-08
 tags:
   - lecture
 ---
+# Zentraler Grenzwertsatz
+Seien $X_1, \dots, X_n$ IID beliebig verteilte Zufallsvariablen mit [Mittelwert](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Empirischer%20Mittelwert) $E[X]$ und [Varianz](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Varianz) $\text{VAR}[X]>0$ 
+
+Der Mittelwert von diesen $n$ Zufallsvariablen ist für ausreichen große $n$ [normalverteilt](Normalverteilung.md#Die%20Gauß'sche%20Normalverteilung) mit Mittelwert $E[X]$ und Varianz $\dfrac{\text{VAR}[X]}{n}$.
+
+
+# Konfidenzintervalle für Mittelwerte
+Betrachtet wird der [Empirischer Mittelwert](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Empirischer%20Mittelwert) $\overline{X}(n)$ und die [Empirische Varianz](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Empirische%20Varianz) $S^2(n)$ aus einer Stichprobe mit $n$ Elementen.
+
+Es gilt $\text{VAR}[X] \approx S^2(n)$ und somit für den transformierten Stichprobenmittelwert
+$$
+Z_n \approx \frac{\overline{X}(n) - E[X]}{\sqrt{\dfrac{S^2(n)}{n}}}
+$$
+Für hinreichend große $n$ gilt für den transformierten Stichprobenmittelwert:
+$$
+P(-z_{1-\frac{\alpha}{2}} \leq z_n \leq z_{1-\frac{\alpha}{2}}) \approx 1-\alpha
+$$
+![](ConfidenceInterval.png)
+
+Wobei mit $z_{1-\frac{\alpha}{2}}$ das $1-\frac{\alpha}{2}$-[Quantil](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#p-Quantil) der [Standardnormalverteilung](Normalverteilung.md#Die%20Standardnormalverteilung) gemeint ist.
+
+Somit kann ausgesagt werden dass der transformierte Mittelwert $Z_n$ mit einer statistischen Sicherheit von $1-\alpha$ im eingezeichneten Intervall liegt.
+
+In der Regel ist die Problemstellung jedoch umgekehrt.
+Es soll aus einer vorliegenden Stichprobe eine Aussage über $E[X]$ getroffen werden.
+
+Durch Einsetzen der Definition für $Z_n$ und Umformung der obigen Gleichung ergibt sich der [Erwartungswert](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Erwartungswert) durch die folgenden beiden Terme beschränken.
+$$
+l(n, \alpha) = \overline{X}(n) - z_{1-\frac{\alpha}{2}} \cdot \sqrt{\frac{S^2(n)}{n}}
+$$ Als Lower Bound $l(n, \alpha)$ und mit dem symmetrischen upper Bound $u(n, \alpha)$
+$$
+u(n, \alpha) = \overline{X}(n) + z_{1-\frac{\alpha}{2}} \cdot \sqrt{\frac{S^2(n)}{n}}
+$$
+
+Das [Intervall](Intervalle%20und%20Mengen.md#Intervalle) $[l(n,\alpha), u(n,\alpha)]$ wird `Konfidenzintervall` oder `Vertrauensintervall` genannt.
+Die Wahrscheinlichkeit dass der echte Erwartungswert in diesem Intervall liegt, beträgt $1-\alpha$.
+Diese Wahrscheinlichkeit wird auch `Konfidenzniveau` und $\alpha$ als `Signifikanzniveau` bezeichnet.
+
+Der Wurzelterm $\sqrt{\frac{S^2(n)}{n}}$ wird `Standardfehler` (eng. `standard error`) genannt.
+
+## Sonderfall bei kleinem Stichprobenumfang
+
+> [!TODO] Kapitel 4. MuS
+> 4.5
+
+
+
+
+
+
+
 Bei empirischer Messung von Daten kann ein Intervall berechnet werden, in dem der Echte Mittelwert der zugrundeliegenden Verteilung tatsächlich liegt.
 
 > [!Missing] Aufschrieb unvollständig
