@@ -171,7 +171,7 @@ Die Zufallsvariable $X \sim H(\lambda_i, p_i, 0\leq i < k)$ ist hier eine Kombin
 ![](hyperexponential.png)
 
 Dabei wird die exponentialverteilte Zufallsvariable $i$ mit einer Wahrscheinlichkeit von $p_i$ als Ausgabe der Hyperexponentialverteilung ausgewählt. 
-![](Pasted%20image%2020261101102959.png)
+![](HyperexponentialSketch.png)
 
 Die Kenngrößen sind somit die mit $p$ gewichteten Mittelwerte der Kenngrößen aus den Exponentialverteilungen.
 - Verteilungsdichtefunktion $f(x) = \sum_{0 \leq i < k} p_i \cdot \lambda_i \cdot e^{-\lambda_i \cdot x}$ 

@@ -6,6 +6,15 @@ date: 2026-11-15
 tags:
   - lecture
 ---
+# Dauer von Simulationen: Benötigte Stichprobengröße
+
+
+## Absoluter Fehler
+
+## Relativer Fehler
+
+# Terminierende Simulationen
+# Nicht-Terminierende Simulationen
 # Transiente Phase 
 ![](TransientSimulationPhase.png)
 Zu Beginn kann eine Simulation mit Werten initialisiert sein, die nicht dem normalen Zustand des Systems entsprechen. Beispielsweise mit einer leeren initialen Warteschlange. So haben frühe Kunden eine geringere durchschnittliche Wartezeit.

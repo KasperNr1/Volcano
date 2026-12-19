@@ -42,7 +42,7 @@ u(n, \alpha) = \overline{X}(n) + z_{1-\frac{\alpha}{2}} \cdot \sqrt{\frac{S^2(n)
 $$
 
 Das [Intervall](Intervalle%20und%20Mengen.md#Intervalle) $[l(n,\alpha), u(n,\alpha)]$ wird `Konfidenzintervall` oder `Vertrauensintervall` genannt.
-Die Wahrscheinlichkeit dass der echte Erwartungswert in diesem Intervall liegt, beträgt $1-\alpha$.
+Die Wahrscheinlichkeit dass der echte Erwartungswert $E[X]$ in diesem Intervall liegt, beträgt $1-\alpha$.
 Diese Wahrscheinlichkeit wird auch `Konfidenzniveau` und $\alpha$ als `Signifikanzniveau` bezeichnet.
 
 Der Wurzelterm $\sqrt{\frac{S^2(n)}{n}}$ wird `Standardfehler` (eng. `standard error`) genannt.
@@ -96,15 +96,114 @@ $$
 $$
 
 # Fehlerbalken
-4.7
-# Boxplots
-# Achsenskalierung
-## Darstellen von Exponentiellem Wachstum
-## Darstellen von Logarithmischem Wachstum
-## Darstellen von Polynomiellem Wachstum
-## Darstellen von Linearem Wachstum
-4.9
+In Graphen werden häufig `Error Bars` (`Fehlerbalken`) als Abweichung eingezeichnet.
 
+![](ErrorBars.png)
+
+Die Bedeutungen können dabei jedoch variieren und sind nicht standardisiert.
+
+Typische Bedeutungen sind
+- Minimum und Maximum
+- [Konfidenzintervalle für Mittelwerte](#Konfidenzintervalle%20für%20Mittelwerte)
+  Keine Aussage über die Schwankung der betrachteten Größe
+- [Standardfehler](#Konfidenzintervalle%20für%20Mittelwerte)
+  Liefert eine ungefähre Aussage über die Genauigkeit des Mittelwerts.
+  Keine Aussage über die Wahrscheinlichkeit, mit der der wahre Mittelwert im Interval liegt. Somit sind keine Aussagen zur Signifikanz möglich.
+- [Standardabweichung](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Standardabweichung)
+  Eine Aussage über die Schwankung der betrachteten Größe $X(a)$
+  Keine Aussage über die Genauigkeit des Mittelwerts $\overline X(a)$
+
+# Boxplots
+Boxplots sind eine Art von Diagramm mit der die Streuung von Stichproben besonders gut dargestellt werden kann.
+
+![](BoxPlot.png)
+
+Das [obere und untere Quartil](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Besondere%20Quantile) beschreiben die Ober- und Untergrenze der Box. Der Median wird als Querstrich in der Box eingezeichnet.
+
+Typischerweise werden mit den `Antennen` (`Whiskers`) eine von drei Bedeutungen dargestellt:
+1. Sie kennzeichnen das Minimum und Maximum
+2. Sie markieren das $2,5\%$ und das $97,5\%$ Quantil
+3. Ihr Abstand zur Box ist durch $1,5 \cdot \text{IQR}$ ([interquartile Range](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Besondere%20Quantile)) begrenzt.
+   In diesem Fall werden Werte zwischen $1,5 \cdot \text{IQR}$ und $3 \cdot \text{IQR}$ als `Milde Ausreißer` bezeichnet und mit einem $\circ$ markiert.
+   Datenpunkte die mehr als 3 IQR von den Äußeren Quartilen entfernt sind, werden als `Extreme Ausreißer` bezeichnet und mit $\star$ markiert.
+
+# Achsenskalierung
+Durch besondere Skalierung der Achsen können unterschiedliche Zusammenhänge eines Systems erkannt und dargestellt werden.
+
+Dazu werden die Koordinaten vor dem Einzeichnen einer Transformation unterzogen.
+Diese kann beispielsweise Linear sein.
+$$
+\hat x (x) = x \qquad \hat y (y) = y
+$$
+Oder Logarithmisch
+$$
+\hat x (x) = \ln (x) \qquad \hat y (y) = \ln(y)
+$$
+
+## Darstellen von Exponentiellem Wachstum
+Bei Abhängigkeiten der Form
+$$
+y(x) = \exp(\lambda \cdot x) = e^{\lambda \cdot x}
+$$
+Kann die $y$-Achse logarithmisch skaliert werden.
+
+Die Kurven sind durch diese Darstellung in Geraden transformiert, deren Steigung dem Parameter $\lambda$ entspricht.
+
+![](growth_exponential%201.png)
+
+## Darstellen von Logarithmischem Wachstum
+Falls ein Faktor $x$ die Antwort eines Systems logarithmisch beeinflusst, also die Antwort von der Form 
+$$
+y(x) = \ln(\lambda \cdot x^a)
+$$
+ist, so kann das Wachstum durch Logarithmieren der $x$-Achse dargestellt werden.
+
+![](growth_logarithmic.png)
+
+Die entstehende Gerade schneidet die $y$-Achse im Punkt $(1,\ln(\lambda))$
+
+> [!NOTE] Wo ist die 0?
+> Da $\ln(1) = 0$, ist die $y$-Achse bei $x=1$ positioniert.
+
+
+> [!Tip] Hilfslinien
+> Oftmals sollen die Hilfslinien eingezeichnet werden, die feiner skaliert sind als nur ganzzahlige Potenzen der Basis des Logarithmus.
+> 
+> Damit diese visuell einen gleichmäßigen Abstand zu einander haben, müssen auch sie logarithmisch skaliert sein.
+> 
+> Um beispielsweise $10$ Werte im Bereich von $1 = 10^0$ bis $1000 = 10^3$ zu verteilen, muss der Abstand im logarithmischen Bereich
+> $$
+> \frac{3-0}{10-1} = \frac{3}{9} = \frac{1}{3}
+> $$
+> sein.
+> 
+> Die Position der Werte berechnet sich damit wie folgt
+> $$
+> x_k = 10^{k \cdot \frac{1}{3}} \quad k \in [0;9]
+> $$
+> 
+> Es ergeben sich $1; 2.15; 4.64; 10; 21.5\dots$ 
+> Die Werte können gerundet werden und man erhält $1; 2; 5; 10; 20; 50; \dots$
+
+## Darstellen von Polynomiellem Wachstum
+Wenn der Faktor $x$ die Systemantwort polynomiell beeinflusst, folgt die Antwort dem Schema 
+$$
+y(x) = x^\lambda
+$$
+
+Zur leichten Erkennung werden beide Achsen logarithmisch skaliert.
+Die Kurven werden so zu Geraden mit der Steigung $\lambda$.
+
+Wie beim [Darstellen von Logarithmischem Wachstum](#Darstellen%20von%20Logarithmischem%20Wachstum) ist auch hier die $y$-Achse bei $x=1$ angesiedelt. Alle Kurven ohne konstanten Vorfaktor laufen durch den Punkt $(1,1)$.
+Der Wert für $x=1$ gibt den konstanten Vorfaktor an, der im Abbild einer Verschiebung entspricht.
+
+![](growth_polynomial.png)
+
+## Darstellen von Linearem Wachstum
+Lineare Funktionen $y(x) = \lambda \cdot x$ sind bereits bei Linearer Achsen-Skalierung als Geraden im Schaubild zu erkennen.
+![](growth_linear%201.png)
+
+Wenn beide Achsen logarithmisch skaliert werden, so verlaufen alle Geraden mit der Steigung $1$. Der Faktor $\lambda$ wird als vertikale Verschiebung sichtbar.
 
 # Statistische Grundlage (Part 2)
 ## Kovarianz
@@ -191,15 +290,3 @@ $$
 > 
 > Generell ist die Berechnung dieser Kenngrößen nur sinnvoll, wenn $j << n$ also die Anzahl der Werte die Länge des Lags deutlich übersteigt.
 
-
-# Auswertung von Simulationen
-> [!Missing] Video 5_2-6_1
-> [Link zum Video](https://unitc-my.sharepoint.com/personal/iinme01_cloud_uni-tuebingen_de/_layouts/15/stream.aspx?id=%2Fpersonal%2Fiinme01%5Fcloud%5Funi%2Dtuebingen%5Fde%2FDocuments%2FTeaching%2DGITs%2Fmodellierung%5Fund%5Fsimulation%2FOnline%2FVideos%2FMuS%5F5%2D2%5F6%2D1%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Eedcf2b2c%2Dcd48%2D4748%2Dba61%2Dc991f353795b)
-## Dauer von Simulationen: Benötigte Stichprobengröße
-
-## Absoluter Fehler
-
-## Relativer Fehler
-
-# Terminierende Simulationen
-# Nicht-Terminierende Simulationen

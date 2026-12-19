@@ -185,7 +185,13 @@ Das $0,5$ Quantil heißt `Median`.
 Es beschreibt den Wert, bei dem $50\%$ aller Zufallswerte größer und exakt $50\%$ der Werte kleiner sind als diese Grenze.
 Der Median kann in machen Verteilungen aussagekräftiger sein als der [Mittelwert](#Erwartungswert), da er nicht durch einzelne Ausreißer verfälscht wird.
 
-Das $0,25$ und $0,75$ Quantil wird `oberes` oder `unteres Quartil` genannt
+Das $0,25$ und $0,75$ Quantil wird `unteres` $Q_1$ oder `oberes Quartil` $Q_3$ genannt
+
+Die `interquartile Range` auch `IQR` ist eine besondere Metrik die sich aus den Quartilen berechnet. Sie gibt an, wie breit die mittleren $50\%$ einer Verteilung gestreut sind.
+$$
+\text{IQR} = Q_3 - Q_1
+$$
+Beispielsweise bei [Boxplots](05%20Fehler%20und%20Konfidenzintervalle.md#Boxplots) wird diese Range verwendet um Ausreißer von einer breiten Streuung zu unterscheiden.
 
 ## Modus
 Der Modus ist der Wert einer Verteilung, mit der höchsten Eintrittswahrscheinlichkeit.
