@@ -191,7 +191,7 @@ Die `interquartile Range` auch `IQR` ist eine besondere Metrik die sich aus den 
 $$
 \text{IQR} = Q_3 - Q_1
 $$
-Beispielsweise bei [Boxplots](05%20Fehler%20und%20Konfidenzintervalle.md#Boxplots) wird diese Range verwendet um Ausreißer von einer breiten Streuung zu unterscheiden.
+Beispielsweise bei [Boxplots](05%20Konfidenzintervalle%20und%20Darstellung.md#Boxplots) wird diese Range verwendet um Ausreißer von einer breiten Streuung zu unterscheiden.
 
 ## Modus
 Der Modus ist der Wert einer Verteilung, mit der höchsten Eintrittswahrscheinlichkeit.

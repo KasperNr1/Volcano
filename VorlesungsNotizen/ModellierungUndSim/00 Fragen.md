@@ -4,6 +4,15 @@ Zur [Accept Reject Methode](03%20Verteilungsfunktionen.md#Accept%20Reject%20Meth
 In [der Grafik](AcceptRejectMethod.png) sind die Funktionen t(x) und r(x) eingezeichnet. Währen t(x) eine beliebige Majorante von f(x) sein kann, ist doch r(x) als normierte Version von t(x) eingeführt worden.
 Warum also ist die im Bild gezeigte Kurve von r(x) qualitativ anders zu der von t(x)?
 
+# Kapitel 6
+## Moving Average Gleichung
+![](MovingAverageEquation.png)
+Was ist mit dem unteren Sonderfall gemeint?
+Das Beispiel scheint nur den oberen Fall zu verwenden und die Randfälle (ersten und letzten Wert) wegfallen zu lassen.
+
+Was passiert bei $i = 1 = w$?
+Ich habe den Eindruck dass in diesem Fall der Wert $X_i / 3$ als Ergebnis geliefert werden würde.
+
 
 # Lesezeichen
-Mit [05 Fehler und Konfidenzintervalle](05%20Fehler%20und%20Konfidenzintervalle.md) weitermachen.
+Mit [05 Konfidenzintervalle und Darstellung](05%20Konfidenzintervalle%20und%20Darstellung.md) weitermachen.

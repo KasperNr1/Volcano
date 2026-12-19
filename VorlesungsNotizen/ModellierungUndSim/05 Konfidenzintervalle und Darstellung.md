@@ -33,6 +33,7 @@ In der Regel ist die Problemstellung jedoch umgekehrt.
 Es soll aus einer vorliegenden Stichprobe eine Aussage über $E[X]$ getroffen werden.
 
 Durch Einsetzen der Definition für $Z_n$ und Umformung der obigen Gleichung ergibt sich der [Erwartungswert](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Erwartungswert) durch die folgenden beiden Terme beschränken.
+Das Produkt aus dem [Quantil](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#p-Quantil) $z_{1 - \alpha /2}$ und dem Standardfehler $\sqrt{\frac{S^2(n)}{n}}$ wird teilweise auch als `Fehlermarge` bezeichnet und als $\delta(n, \alpha)$ geschrieben.
 $$
 l(n, \alpha) = \overline{X}(n) - z_{1-\frac{\alpha}{2}} \cdot \sqrt{\frac{S^2(n)}{n}}
 $$

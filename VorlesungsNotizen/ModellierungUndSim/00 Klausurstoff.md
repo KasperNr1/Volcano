@@ -55,8 +55,8 @@ Begriffe
 # Vorlesung 5
 Konfidenzintervalle, Herleitung und Bedeutung
 
-Gleichung zur empirischen Berechnung der [Autokovarianz](05%20Fehler%20und%20Konfidenzintervalle.md#Autokovarianz) wiedergeben.
-Ebenfalls Gleichungen zu [Korrelation](05%20Fehler%20und%20Konfidenzintervalle.md#Korrelation) und [Kovarianz](05%20Fehler%20und%20Konfidenzintervalle.md#Kovarianz) angeben können (Jeweils Zufallsvariable und Empirisch zu Zeitreihen).
+Gleichung zur empirischen Berechnung der [Autokovarianz](05%20Konfidenzintervalle%20und%20Darstellung.md#Autokovarianz) wiedergeben.
+Ebenfalls Gleichungen zu [Korrelation](05%20Konfidenzintervalle%20und%20Darstellung.md#Korrelation) und [Kovarianz](05%20Konfidenzintervalle%20und%20Darstellung.md#Kovarianz) angeben können (Jeweils Zufallsvariable und Empirisch zu Zeitreihen).
 
 # Vorlesung 6
 Batch Mean Verfahren
