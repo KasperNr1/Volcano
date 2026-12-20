@@ -124,7 +124,7 @@ Beschreibt die Abstände zwischen benachbarten, [gleichverteilten](#Gleichvertei
 ![](exponential.png)
 
 - Dichtefunktion $f(x) = \lambda \cdot e^{-\lambda \cdot x}$ für $x \geq 0$ 
-- Verteilungsfunktion $F(x) = 1 - e^{\lambda \cdot x}$
+- Verteilungsfunktion $F(x) = 1 - e^{-\lambda \cdot x}$
 - Range $[0, \infty)$ 
 - $E[X] = \dfrac{1}{\lambda}$
 - $VAR[X] = \dfrac{1}{\lambda^2}$

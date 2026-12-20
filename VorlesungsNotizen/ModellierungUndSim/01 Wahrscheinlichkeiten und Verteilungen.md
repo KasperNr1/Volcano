@@ -22,10 +22,38 @@ Die [Verteilungsfunktion](Zufallsvariablen.md#Definition%20Verteilungsfunktion) 
 ![](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/ExpVerteilungF.svg/960px-ExpVerteilungF.svg.png?utm_source=de.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail)
 
 ### Rechenregeln
+Seien beispielsweise 2 Telefonate mit exponentialverteilter Dauer und Parameter $\mu$ gegeben.
 
-> [!Missing] TODO
-> Rechenregeln für den Umgang mit Exponentialverteilungen
-> $P(X=a), P(X>a), P(X\leq a)$
+Wie hoch ist die Wahrscheinlichkeit, für ein einzelnes der Telefonate `höchstens` $t$ Sekunden zu dauern?
+
+Diese Frage kann durch die Definition der Verteilungsfunktion leicht beantwortet werden.
+$$
+P(X \leq t) = F(t) = 1 - e^{-\mu t}
+$$
+---
+Wie Hoch ist die Wahrscheinlichkeit, dass `der kürzere` von beiden Anrufen `höchstens` $t$ Sekunden dauert?
+
+Die Aussage lässt sich durch das Gegenereignis formulieren und ist identisch zur Wahrscheinlichkeit, dass nicht beide Anrufe länger als $t$ Sekunden andauern.
+Die Verteilung des Gegenereignisses wird auch als `Komplementäre Verteilung` $F^C(t)$ bezeichnet.
+$$
+F^C(t) = 1 - F(t) = 1 - (1 - e^{-\mu t}) = e^{-\mu t}
+$$
+Also gilt für das Ergebnis:
+$$
+P(\min(A_1, A_2) \leq t) = 1 - P(A_1 > t) \cdot P(A_2 > t)
+$$
+Da $P(A > t) = P^C(A \leq t)$ gilt, kann der Ausdruck beschrieben werden durch:
+$$
+1 - F^C(A_1 \leq t) \cdot F^C(A_2 \leq t) = 1 - (e^{-\mu t})^2 = 1 - e^{-2\mu t}
+$$
+
+---
+Wie hoch ist die Wahrscheinlichkeit, dass das `längere` der beiden Telefonate `höchstens` $t$ Sekunden andauert?
+
+Da in diesem Fall beide Telefonate unabhängig sind, ist die Kombination in der beide Anrufe kürzer als $t$ sind, leicht zu berechnen.
+$$
+P(\max(A_1, A_2) \leq t) = P(A_1 \leq t) \cdot P(A_2 \leq t) = \left(1 - e^{-\mu t}\right)^2
+$$
 
 ## Geometrische Verteilung
 Anzahl Fehlversuche bis ein Erfolg eintritt
