@@ -246,9 +246,136 @@ Die übrigen Werte werden zu einem Mittelwert verrechnet aus dem dann mit den We
 Vorteile dieser Methode sind die Einfachheit und Resistenz gegenüber [Korrelation](05%20Konfidenzintervalle%20und%20Darstellung.md#Korrelation).
 Nachteilig ist der höhere Aufwand da ein größerer Anteil der Daten verworfen wird und die Schwierigkeit bei der exakten Bestimmung der Transienten Phase.
 
-# TODO
-Weiter mit 6.5.3 Konfidenzintervalle für andere Leistungskriterien
+# Konfidenzintervalle für Wahrscheinlichkeiten
+Die Werte $P(X \leq x)$ einer Verteilung lassen sich anhand von Daten auch innerhalb eines Konfidenzintervalls approximieren.
+![](VerteilungsFunktionMitKonfidenzintervall.png)
 
+Diese Verteilungsfunktion lässt sich mit dem `Jackknife Estimator` aus zwei gemessenen Zeitreihen $X_i$ und $Y_i$ abschätzen.
+
+Gesucht ist dabei das Verhältnis $\phi$ der Erwartungswerte, welches sich i.d.R. vom Erwartungswert der Verhältnisse unterscheidet
+$$
+\phi = \frac{E[X]}{E[Y]} \neq E\left[\frac{X}{Y}\right]
+$$
+Ein einfacher Schätzer aus den [Empirischer bestimmten Mittelwerten](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Empirischer%20Mittelwert) $\hat \phi_C(n) = \frac{\overline X(n)}{\overline Y(n)}$ ist nicht erwartungstreu. Es kann also nicht garantiert werden, dass er (im Mittel) frei von Verzerrung ist.
+Zusätzlich fehlen bei einem solchen Schätzer die Informationen zu Konfidenzintervallen.
+
+Mit dem Jackknife-Estimator $\hat \phi_J(n)$ wird aus den $X_i$ und $Y_i$ eine neue Zufallsvariable $\theta_i$ erzeugt, um durch diese neue Stichprobe Konfidenzintervalle zu erzeugen.
+
+$$
+\theta_i = n \cdot \hat \phi_C(n) - (n-1) \cdot \frac{\sum_{0 \leq j < n, j \neq i} Y_j}{\sum_{0 \leq j < n, j \neq i} Y_j} \qquad \text{für} \; 0\leq i < n
+$$
+Aus dieser Serie lassen sich der Mittelwert $\hat \phi_J(n)$ und die Varianz $\hat \sigma^2_J(n)$ bestimmen.
+
+Es gilt
+$$
+\frac{\hat \phi_J(n) - \phi}{\sqrt{\dfrac{\hat \sigma^2_J(n)}{n}}}
+\xlongrightarrow{\mathcal{D}} N(0,1)
+$$
+Die Verteilung konvergiert also zur [Standardnormalverteilung](Normalverteilung.md#Die%20Standardnormalverteilung).
+
+Für das Konfidenzniveau $1 - \alpha$ ist das Intervall begrenzt durch
+$$
+\hat \phi_J(n) \pm z_{1-\alpha / 2} \cdot \sqrt{\hat \sigma^2_J(n) / n}
+$$
+
+Für große Stichproben ist dieses Verfahren rechnerisch aufwändig.
+
+
+# Simulation nicht-ergodischer Prozesse
+## Definitionen zu Ergodizität
+### Zeit-Mittel
+Ist der Mittelwert einer Zeitreihe über den Zeitraum $T$.
+![](TimeAverage.png)
+$$
+\overline{X}_T^K = \frac{1}{T} \int_0^T [X_0(t)]^k \; dt
+$$
+Wobei $X_0$ eine einzelne Realisierung des Stochastischen Prozesses beschreibt, die zu jedem Zeitpunkt $t$ genau einen Wert annimmt.
+
+### Ensemble-Mittel
+Ist der Grenzwert des Mittelwert aus unendlich vielen Realisationen eines Stochastischen Prozesses zu einem einzelnen Zeitpunkt $t$.
+![](EnsembleAverage.png)
+$$
+E\left[X^k(t)\right] = \lim_{n \to \infty} \frac{\sum_{0 \leq i < n} \left[X_i(t)\right]^k}{n} = m_k(t)
+$$
+wobei $X_i(t)$ die unterschiedlichen Realisierungen zum Zeitpunkt $t$ sind.
+
+### Ergodizität
+Ein stochastischer Prozess ist `ergodisch` für das $k$-te [Moment](01%20Wahrscheinlichkeiten%20und%20Verteilungen.md#Momente), falls gilt:
+$$
+\lim_{t \to \infty}m_k (t) = \lim_{T \to \infty} \overline{X^k_T} = \overline{X^k}
+$$
+
+Ein stochastischer Prozess wird `ergodisch` genannt, falls er für alle Momente ergodisch ist.
+
+Es ist bei ergodischen Prozessen also nicht relevant, ob ein bestimmtes Moment durch das [Zeit-Mittel](#Zeit-Mittel) oder das [Ensemble-Mittel](#Ensemble-Mittel) bestimmt wird.
+
+Aus dieser Definition folgt, dass für ergodische Prozesse die [Batch-Means](#Batch-Means) Methode angewandt werden kann.
+
+## (Nicht)-Ergodische Prozesse
+Ein Beispiel für einen nicht-ergodischen Prozess ist ein System, bei dem einmalig eine Zufallszahl gewürfelt wird, die der Prozess für immer als Zustand annimmt.
+
+![](NonErgodicExample.png)
+
+Die Zeitmittelwerte entsprechen somit immer der gewürfelten Zufallszahl.
+Die [Ensemble-Mittel](#Ensemble-Mittel) entsprechen dem Erwartungswert der Verteilung der Zufallszahl.
+
+Offensichtlich sind diese beiden Mittelwerte nicht zwingend identisch.
+
+### Beispiele Ergodische Prozesse
+Charakteristisch sind zufällige und Unabhängige Ankunfts- und Bedienzeiten
+
+- Klassische Wartesysteme $(GI / GI / n - \infty)$
+- Warteverlustsysteme $(GI / GI / n - S)$ 
+
+### Beispiele Nicht-Ergodische Prozesse
+Systeme mit konstanten oder Deterministischen Ankunfts- und Bedienzeiten sind nicht ergodisch
+- Wartesysteme $(n \cdot D / D / m - \infty)$
+- Warteverlustsysteme $(n \cdot D / D / m - S)$
+
+Charakteristisch ist die Eigenschaft, dass $n$ verschiedene Quellen Kunden in die Warteschlange senden und die Zwischenankunftszeit dieser Kunden einem festen Muster folgt.
+
+![](PeriodicProcess.png)
+
+Somit ergibt sich ein periodisches Verhalten des Systems, welches von seinem Startzustand abhängt.
+
+# Simulation von Periodischen Systemen
+Einige Echtzeitsysteme enthalten Datenquellen die mit festen Perioden $A$ Sprachproben / Videoframes / etc. generieren.
+
+Diese Datenpakete können
+- Gleich groß sein
+- Einer [Verteilungsfunktion](Zufallsvariablen.md#Definition%20Verteilungsfunktion) folgen
+- On / Off - Moduliert sein
+
+> [!Question]- Was ist On / Off-Modulation?
+> Beispielsweise bei Sprachübertragung kann der Sender erkennen, ob gerade gesprochen wird.
+> In Sprechpausen kann er somit die Übertragung stoppen, um den Transfer unnützer Daten und damit Bandbreite zu sparen.
+> 
+> Ein naives System würde bei konstanter Übertragungsgeschwindigkeit eine riesige Menge “leerer” Sprachpakete übertragen, die alle eine Stille codieren.
+>
+> ![](OnOffModulation.png)
+> 
+> Die Obere Zeile zeigt das Datenvolumen eines solchen naiven Verfahrens.
+> Die Mittlere Linie stellt eine ideale Aufteilung dar, bei der alle leeren Daten entfallen.
+> Die untere Zeile ist ein Kompromiss, der auch ohne Sprechen des Senders stark komprimierte Daten sendet, um zu signalisieren, dass die Verbindung noch besteht. 
+
+Wenn die Daten von $n$ solcher Quellen mit gleicher Periode $A$ auf einem gemeinsamem Medium übertragen werden, dann wiederholen sich die Ankunftsmuster in einem Zeitfenster der Länge $A$.
+
+Somit hängen die Wartezeiten stark von den Ankunftsmustern ab.
+Eine Lösung ist es:
+1. mit vielen unterschiedlichen Mustern zu simulieren und die Wartezeit deterministisch für eine Periode zu berechnen.
+2. Die Wartezeit stochastisch für mehrere Perioden zu simulieren.
+
+Die Mittelwerte der Wartezeit für unterschiedliche Muster bilden die Stichprobenmenge für 
+- die [Ensemble-Mittelung](#Ensemble-Mittel) für die Gesamtstatistik
+- Die Berechnung von Konfidenzintervallen.
+
+Fall 1. ist eine Typische Monte-Carlo-Simulation.
+- Unabhängige Muster werden ausgewürfelt
+- Auf Basis eines Musters wird eine Stichprobe deterministisch berechnet, was z.B. durch [Discrete Event Simulation (DES)](02%20Simulationsmodelle.md#Discrete%20Event%20Simulation%20(DES)) geschehen kann
+- Auf Basis dieser Daten wird eine Statistik erstellt
+
+Fall 2. verlangt den Einsatz von dynamischer [Discrete Event Simulation](02%20Simulationsmodelle.md#Discrete%20Event%20Simulation%20(DES)) und der [Replicate-Delete-Methode](#Replicate-Delete).
+[Batch-Means](#Batch-Means) ist wegen der fehlenden [Ergodizität](#Ergodizität) der Mittelwerte nicht anwendbar.
 
 
 

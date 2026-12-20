@@ -6,12 +6,13 @@ Warum also ist die im Bild gezeigte Kurve von r(x) qualitativ anders zu der von 
 
 # Kapitel 6
 ## Moving Average Gleichung
+Gleichung 5.7
 ![](MovingAverageEquation.png)
 Was ist mit dem unteren Sonderfall gemeint?
 Das Beispiel scheint nur den oberen Fall zu verwenden und die Randfälle (ersten und letzten Wert) wegfallen zu lassen.
 
 Was passiert bei $i = 1 = w$?
-Ich habe den Eindruck dass in diesem Fall der Wert $X_i / 3$ als Ergebnis geliefert werden würde.
+Ich habe den Eindruck dass in diesem Fall der Wert $X_i / 3$ als Ergebnis geliefert werden würde, was wenig sinnvoll scheint.
 
 
 # Lesezeichen
