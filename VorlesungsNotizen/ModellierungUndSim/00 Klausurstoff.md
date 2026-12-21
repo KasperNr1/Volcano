@@ -108,20 +108,214 @@ Angeben von Rekurrenzzeiten 7.3.4
 - Nachher reinschauen -> höherere Zeit
 
 
+# Vorbereitungsstunde
+[Funktionskurve im Beispielbild](00%20Fragen.md#Funktionskurve%20im%20Beispielbild) war mein Fehler
+
+Accept-Reject nochmal erklärt
+
+[Poisson-Verteilung](04%20Diskrete%20Verteilungen.md#Poisson-Verteilung), in einem Intervall der Länge $\tau$ werden $y = \lambda \cdot \tau$ Ereignisse erwartet
+Poisson-Algorithmus zur Erzeugung von Zufallsvariablen
+Position im Skript in Kapitel 3 über `... kann sehr groß werden`
+
+Konfidenzintervalle
+- Bei $n > 20$ kann in der Praxis die Normalverteilung angewandt werden
+- Sonst Student-T Verteilung, Bedingung dass Stichprobenwerte Normalverteilt sind (Sonst werden intervalle zu klein und der Fehler wird unterschätzt)
+
+5.3 und 5.4 Empirische (Auto-) Kovarianz
+- 2.32 Auswendig
+- 2.33 Auswendig
+- 2.34 Zweite Zeile unwichtig, erste Zeile verstehen
+
+Irgendwo in Kapitel 6: Maximaler Relativer Fehler
+- Es darf für die Gleichung 5.4 angenommen werden dass der echte Mittelwert positiv ist
+
+6.8.1 Naive vs. Elegante Berechnung der Transienten Phase
+- Für Praxis relevant
+- Wenig wichtig für die Klausur
+- Sehr wichtig:
+	- Vergleich von Systemen unter vergleichbaren Bedingungen sehr wichtig
+	- Mathematische Erklärung von Simulationsbeschleunigung durch vergleichbaren Bedingungen???
+		  bei `Systemvergleiche unter vergleichbaren Bedingungen...`
+
+6.7 Vergleich alternativer Systemkonfiguration
+- Sehr wichtig
+- Herleitung ist nicht relevant
+- Gesamtes Kapitel 6.7 ist ein Schwerpunkt
+
+[Moving Average Gleichung](00%20Fragen.md#Moving%20Average%20Gleichung)
+
+6.3.5 Länge der Simulation bis zum Ende der Transienten phase
+Gegeben ist eine Beispielrechnung für ein System ohne Warteschlange, was ist bei Systemen mit zusätzlicher Warteschlange
+- Frage nicht Klausurrelevant
+
+Jack-knife Estimator
+- Wissen welches Problem er löst
+
+6.7.3 modifiziertes t-Konfidenzintervall
+- Welch-Konfidenzintervall
+  Verstehen, welches Problem gelöst wird und dass der Trick existiert
+
+Raum N06 Morgenstelle
+
+Poisson-Prozess ist gedächtnislos, woran kann man die Eigenschaft erkennen / Begründen
+- Die Vorwärtsrekkurenzzeit ist unabhängig von der letzten Ankunft  
+
+Pivot Tabellen
+- Beschreiben was sie tun / warum sie hilfreich sein können
+- Systeme die von vielen Parametern abhängen können übersichtlich aggregiert / dargestellt werden. Abhängigkeiten von einzelnen Variablen werden sichtbar
 
 
+# Komplettes Skript Übersicht
+## Kapitel 1
+Grundlagen sind wichtig
+Simpson Paradoxon
+Stat. Unabhängigkeit
+Bayes Formel
+Gesetz der Totalen Wahrscheinlichkeit
+
+Begriffe
+- Verteilung
+- Dichtefunktion
+- Verteilungsfunktion
+- Komplementäre Verteilungsfunktion
+- Eigenschaften Komplementäre
+- Zusammenhang Verteilung / Verteilungsdichte / Komplementäre
+
+Bernoulli
+Binomial
+Geometrische
+
+Exponentialverteilung
+
+Min / Max von Verteilungen
+
+Summe / Differenz von diskreten Verteilungen mit wenigen Werten händisch rechnen
+
+Definitionen für Statistische Größen anwenden können (Auch empirisch für Stichproben)
+- Var-Kof (Unter welchen Bedingungen Sinnvoll?)
+- (Zentrale) Momente
+
+Skalierungseigenschaften
+
+Quantile verstehen
+
+Messobjekte in Simulationen
+- Was ist ein Discrete / Time-weighted Counter
+- Wie berechnen / Was bedeutet es
+
+## Kapitel 2
+Vergleich Simulation vs Andere Technik
+
+Ereignistreue Simulation verstanden haben
+
+Kendall Notation
+- Bezeichnung Warte / Verlustssytem bestimmt ob $0$ oder $\infty$ bei Weglassen der Warteschlangengröße angenommen wird
+
+Zeitdiskrete Simulation erklären
+
+Hauptmodellierungsansätze 
+- Ereignis- vs. Prozessorientiert (Prozess als teilmenge von Ereignis)
+
+## Kapitel 3
+Inversions / Accept-Reject Methode
+
+Beweise und Beispiele im Skript nicht wichtig, 
+vermutlich an eigenem Beispiel mit einer der Methoden Zufallszahlen erzeugen
+
+Verteilungsfunktionen (Semantik: Was kann mit welcher Verteilung modelliert werden?)
+- Gleichverteilung
+- Exponentielle Verteilung (Sehr wichtig)
+- Erlang-k 
+- Hyperexponentiell Verteilung
+- Bernoulli
+- Binomial
+- Polynomialverteilung 
+- geometrische Verteilung
+- Um 1 Verschobene Geometrische
+- Zusammenhang Expo, Geometrische und Versch. Geometrische
+- Neg-Binomial inklusive Verteilungsgleichung
+- Poisson
+
+Verwandschaft kontinuierliche und diskrete Verteilungen
+
+## Kapitel 4
+Zentraler Grenzwertsatz und Gesetz der großen Zahlen als Herleitung für Konfidenzintervalle
+
+Konfidenzintervalle berechnen (Auswahl Student-T / Normalverteilung)
+- Autokorrelation der Daten stört Berechnung, dann Anwendung von batch-means / replicate Delete
+- Vorraussetzungen für Anwendbarkeit von Konfidenzintervallen
+
+Intervalle für WKeiten eher zum Nachschlagen
+
+Was können Fehlerbalken typischerweise aussagen?
+
+Boxplots
+
+Skalierung von Diagrammen um unterschiedliches Wachstum sichtbar zu machen.
+- Zwischenwerte in Logarithmischer Skalierung rechnen / einzeichnen
+
+## Kapitel 5
+Kovarianz ist die wichtigste Formel im Kapitel
+- Beweise unwichtig
+- Was bedeutet Positive / Negative Korrelation?
+
+5.5 Nicht relevant
+
+## Kapitel 6
+Abs / Relativer Fehler
+
+Arten von Simulationen nennen, wie werden sie simuliert?
+
+Random Walk
+- Kennen
+- Besondere Metrik (First Passage Time)
+
+6.4 Theorie für korrellierte Zeitreihen
+- Gleichungen nicht relevant
+- Verständnis dass korrellation Einen Einfluss hat und Unterschätzung der Konf.Intervallle verursacht
+
+Batch-Means / Repl.Delete
+
+JackKnife-Estimator
+- Welches Problem wird gelöst
+- Nicht wichtig wie er funktioniert
+
+6.5.3 nicht Klausurrelevant
+
+Ergodizität
+- Definition kennen
+
+Konfidenzintervall für Paare als Schwerpunkt
+- Trick mit $0$ im Konfidenzintervall der Differenzen
+
+Bonferroni-Ungleichung
+- Wichtig / Eben nicht ??? wegen abwesenheit von Taschenrechner
+
+Nächstes Thema nicht gehörtr?? 
 
 
+## Kapitel 7
+Wie sieht ein Stoch. Prozess aus?
 
+Autoregressiver Prozess
+- Kennen, wie ist er aufgebaut?
+- Offensichtlich keine Markov Eigenschaft
 
-$$
-\text{Gamma}\gamma
-$$
+Zustandsprozesse / Punktprozesse / Erneuerung / Ankunftsprozess
+- Mit den begriffen umgehen könnnen
+- Welche sind durch andere Darstellbar oder Spezialfälle?
 
+Rekurrenzzeit
+- Wie berechnet man sie (Keine Herleitung)
+- Wie berechnet man den Mittelwert der Rek.Zeit?
+- Allgemeine Formel (rekursiv) ist nicht wichtig
 
+Poisson Prozess (Sonderfall mit besonderer Rate)
+- Kennen
+- Algorithmus zur Generierung von Werten reproduzieren können
+- Ist nicht gedächtnisslos
 
-
-
+Rek.Zeit für diskrete Prozesse
 
 
 

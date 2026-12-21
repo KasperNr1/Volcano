@@ -99,7 +99,7 @@ Aus dieser Majorante resultiert die Dichtefunktion $r(x) = \left\{\begin{array}{
 
 Für die Entscheidung werden nun die beiden Zufallszahlen $Y \sim U(0,1)$ und $U \sim U(0,1)$ gewählt.
 
-Es wird geprüft, ob $U \leq \dfrac{f(Y)}{c(Y)}$ gilt. In diesem Fall also $U \leq \dfrac{60Y^3(1-Y)^2}{2.0736}$ da die Majorante mindestens den Wert von $f(x)$ hat, ist diese Verhältnis zwischen $0$ und $1$ 
+Es wird geprüft, ob $U \leq \dfrac{f(Y)}{t(Y)}$ gilt. In diesem Fall also $U \leq \dfrac{60Y^3(1-Y)^2}{2.0736}$ da die Majorante mindestens den Wert von $f(x)$ hat, ist diese Verhältnis zwischen $0$ und $1$ 
 
 
 # Kontinuierliche Verteilungsfunktionen
