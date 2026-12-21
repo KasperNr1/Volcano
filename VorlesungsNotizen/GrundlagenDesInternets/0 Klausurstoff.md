@@ -108,3 +108,9 @@ Historie aus gesendeten Nachrichten / Acks / Timeouts und vervollständigen unte
 Unterschiede zwischen 6to4 (IPv6 Knoten Kommunizieren durch Ipv4 Network)
 und Nat64 Um ipv4 Host im Ipv6 Netz erreichbar zu machen
 
+
+# Neuer Stoff
+VPN ist neu im Skript, aber nicht für die Klausur relevant
+
+Reverse-Proxy sind ebenfalls neu, aber durchaus relevant.
+
