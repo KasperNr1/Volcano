@@ -1,5 +1,5 @@
 # 🌋 Obsidian Main Vault 🌋
-Heimat von Bildung, Ideen und sonstigen gedanklichen Feuerwerken.
+Heimat von Gedanken, Bildung, Ideen und sonstigen gedanklichen Feuerwerken.
 
 # Vault-Qualität
 Die letzte strukturelle Prüfung am 23.07.2026 umfasste 218 Markdown-Dateien. Der Prüfer verändert keine Dateien und benötigt nur Python:
